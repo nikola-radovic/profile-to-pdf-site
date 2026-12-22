@@ -1,10 +1,291 @@
 ---
-// A placeholder until the home page is built. pages.ts keeps it "planned".
+import { Picture } from 'astro:assets';
+import downloadScreen from '../assets/download.png';
+import editScreen from '../assets/edit.png';
+import importScreen from '../assets/import.png';
+import PageLink from '../components/PageLink.astro';
+import Question from '../components/Question.astro';
+import ResumePage from '../components/ResumePage.astro';
+import StoreButton from '../components/StoreButton.astro';
+import Table from '../components/Table.astro';
+import Tailoring from '../components/Tailoring.astro';
 import Base from '../layouts/Base.astro';
+import { getPage } from '../pages.ts';
+import { resumes } from '../resumes.ts';
+import { longDate, site } from '../site.ts';
+
+const picture = { formats: ['avif' as const], fallbackFormat: 'webp' as const, widths: [400, 700, 1000] };
+// The width of the second and third step. The first is taller than its picture, so that one is drawn wider.
+const stepSizes =
+  '(max-width: 640px) calc(100vw - 90px), (max-width: 860px) calc(100vw - 110px), (max-width: 1240px) calc(41.7vw - 92px), 425px';
+
+const comparison = [
+  ['Edit the text', 'Not in LinkedIn', 'Yes, before you download'],
+  ['Design', 'One layout', 'Five templates, eight colors'],
+  [
+    'Skills',
+    'Your Top Skills',
+    "All the skills it finds on your profile with Extract, or your Top Skills from LinkedIn's PDF",
+  ],
+  ['Section order', 'Fixed', 'Yours to arrange or hide'],
+  ['Paper size', 'No choice', 'US Letter or A4'],
+  ["Your profile's language", 'English only', 'English only for now'],
+];
+
+const requirements = [
+  [
+    'Computer',
+    'Windows 10 or 11, macOS 13 or later, Linux, or a Chromebook Plus',
+    `Any computer that runs Chrome ${site.chrome}`,
+  ],
+  ['Free disk space', 'At least 22 GB', 'No special need'],
+  [
+    'Memory',
+    'More than 4 GB of video memory, or 16 GB of RAM and 4 processor cores',
+    'No special need',
+  ],
+  ['First use', 'Chrome downloads its AI model', 'Ready right away'],
+  [
+    'You get',
+    'Extract, rewriting, tailoring and cover letters',
+    'Import, editing, templates and PDF',
+  ],
+];
 ---
 
 <Base page="home">
-  <div class="wrap doc lost">
-    <div class="head"><h1>Your LinkedIn profile, as a resume you can send.</h1></div>
-  </div>
+  <section class="wrap hero">
+    <div>
+      <h1>Your LinkedIn profile, as a resume you can send.</h1>
+      <p class="lead">
+        ProfileToPDF is a free Chrome extension that turns your LinkedIn profile into a PDF resume,
+        or CV. Import your profile, edit what needs editing, pick a template and download. No
+        account. No watermark.
+      </p>
+      <div class="acts">
+        <StoreButton page="home" position="top" />
+        <a href={resumes.anchor.pdf}>See a finished resume (PDF)</a>
+      </div>
+      <p class="small">Runs on your device by default. Not affiliated with LinkedIn.</p>
+    </div>
+    <div
+      class="proof"
+      role="img"
+      aria-label="A profile card for Alex Morgan beside the finished PDF resume. Two jobs and the skills are marked in yellow on the card, and marked again in their places on the page."
+    >
+      <div class="card">
+        <strong>Alex Morgan</strong>
+        Principal Software Engineer
+        <small>Experience</small>
+        <p><mark style="--i:0">Principal Engineer, CloudNative Systems</mark></p>
+        <p><mark style="--i:1">Senior Staff Software Engineer, TechGiant Corp</mark></p>
+        <small>Skills</small>
+        <p><mark style="--i:2">React, TypeScript, Node.js</mark> and more</p>
+      </div>
+      <div class="paper">
+        <Picture
+          src={resumes.anchor.picture}
+          alt=""
+          {...picture}
+          sizes="(max-width: 608px) calc(100vw - 48px), (max-width: 860px) 560px, (max-width: 1240px) calc(50vw - 44px), 534px"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <span class="m" style="--i:3;left:4.6%;top:34.45%;width:34.8%;height:1.95%"></span>
+        <span class="m" style="--i:4;left:4.6%;top:44.5%;width:40.3%;height:1.95%"></span>
+        <span class="m" style="--i:5;left:22.1%;top:86.25%;width:22.18%;height:1.95%"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap steps">
+    <h2>From profile to PDF in three steps</h2>
+    <div class="bento">
+      <article class="sheet s0">
+        <div class="tx">
+          <h3>1. Import</h3>
+          <p>Two ways in. Pick the one that suits you.</p>
+          <ul>
+            <li>
+              <strong>From the page:</strong> open your LinkedIn profile and click Extract. It reads
+              your experience, education, skills and other sections, including the ones behind "Show
+              all".
+            </li>
+            <li>
+              <strong>From a file:</strong> save your profile with LinkedIn's own Save to PDF, then
+              import that file. It needs no AI and no big download.
+              <PageLink to="save-to-pdf">Where to find LinkedIn's Save to PDF</PageLink>
+            </li>
+          </ul>
+        </div>
+        <Picture
+          class="shot"
+          src={importScreen}
+          alt="The import screen with its Extract and Import LinkedIn's PDF choices"
+          {...picture}
+          sizes="(max-width: 640px) calc(100vw - 90px), 750px"
+        />
+      </article>
+      <article class="sheet s1">
+        <div class="tx">
+          <h3>2. Edit</h3>
+          <p>
+            Every line is yours to change. Drag jobs into order, hide what this employer does not
+            need, fix the sentence you never liked.
+          </p>
+        </div>
+        <Picture
+          class="shot"
+          src={editScreen}
+          alt="The editor with a job open and its description being changed"
+          {...picture}
+          sizes={stepSizes}
+        />
+      </article>
+      <article class="sheet s2">
+        <div class="tx">
+          <h3>3. Download</h3>
+          <p>
+            A short checklist shows whether your name, email and phone are there, which jobs have no
+            description, and how many pages you have. Then you get a PDF named after you, like
+            Alex-Morgan-Resume.pdf.
+          </p>
+        </div>
+        <Picture
+          class="shot"
+          src={downloadScreen}
+          alt="The checklist and the template choices above the Download PDF button"
+          {...picture}
+          sizes={stepSizes}
+        />
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap compare">
+    <h2>Why not just use LinkedIn's PDF?</h2>
+    <p>
+      For a quick copy of your profile, use it. It is built in and there is nothing to install. For a
+      resume, you will probably want more control.
+    </p>
+    <Table columns={['', "LinkedIn's Save to PDF", 'ProfileToPDF']} rows={comparison} />
+    <p>
+      Online resume builders have more templates than we do. Some of them ask you to create an
+      account first, or limit what the free plan includes.
+    </p>
+    <p>LinkedIn column checked against LinkedIn's help page on {longDate(getPage('home').checked!)}.</p>
+  </section>
+
+  <section class="wrap tpl">
+    <div class="intro">
+      <h2>Five templates. Change your mind any time.</h2>
+      <p>
+        Three are single-column, which is the safer choice for online application forms. Two use a
+        sidebar, for when you send your resume straight to a person. Your content stays the same when
+        you switch.
+      </p>
+      <p><PageLink to="templates">See all five templates</PageLink></p>
+    </div>
+    <div class="trio">
+      {
+        (['flow', 'anchor', 'timeline'] as const).map((template, index) => (
+          <figure>
+            <ResumePage
+              template={template}
+              alt={`Page one of Alex Morgan's resume in the ${resumes[template].name} template`}
+              sizes={`(max-width: 860px) ${index === 0 ? 'calc(100vw - 48px)' : 'calc(50vw - 36px)'}, (max-width: 1240px) calc(33.3vw - 40px), 374px`}
+            />
+            <figcaption>{resumes[template].name}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap tailor">
+    <div class="intro">
+      <h2>Tailoring that asks before it claims</h2>
+      <p>
+        Compare your resume with a job description and see which requirements it meets. For each one
+        that is missing, ProfileToPDF asks a plain question: <strong>Do you have this?</strong>
+      </p>
+      <p>
+        Only what you answer Yes to goes into the rewrite. You see each change beside your original
+        and decide whether to keep it.
+      </p>
+      <p><PageLink to="tailor">How to tailor your resume to a job description</PageLink></p>
+    </div>
+    <Tailoring />
+  </section>
+
+  <section class="wrap catch">
+    <div class="letter">
+      <h2>So what's the catch?</h2>
+      <p>
+        <strong>What does it cost?</strong> Nothing. There is no trial, no card and nothing to buy
+        inside it.
+      </p>
+      <p>
+        <strong>What happens to my data?</strong> Your resume is stored in your browser and, by
+        default, the AI runs on your own computer. Two things can leave it:
+      </p>
+      <ul>
+        <li>
+          <mark>Anonymous usage statistics,</mark> such as "a PDF was made with this template". Never
+          your profile, resume or job descriptions. They are on by default, and one switch in
+          Settings turns them off.
+        </li>
+        <li>
+          <mark>The text the AI works on,</mark> but only if you choose to add your own Google Gemini
+          key. It then goes to Google.
+        </li>
+      </ul>
+      <p>
+        <strong>Who makes it?</strong> {site.maker}, an independent developer: "Every time I needed
+        my CV, it was out of date. My LinkedIn profile wasn't."
+        <PageLink to="about" section="maker">Read the whole story</PageLink>
+      </p>
+      <p><PageLink to="about" section="check">How to check this yourself</PageLink></p>
+    </div>
+  </section>
+
+  <section class="wrap req" id="requirements">
+    <h2>Will it run on my computer?</h2>
+    <p>
+      You need Google Chrome {site.chrome} or later on a computer. Reading your profile with Extract,
+      rewriting and tailoring use the AI built into Chrome, which asks more of your machine.
+    </p>
+    <Table columns={['', "With Chrome's built-in AI", "With LinkedIn's PDF"]} rows={requirements} />
+    <p>
+      Not sure? Install it and see. If your computer can't run the AI, ProfileToPDF says so and offers
+      other ways to make your resume, including LinkedIn's PDF.
+    </p>
+  </section>
+
+  <section class="wrap ask-us">
+    <h2>Questions people ask</h2>
+    <div class="faq">
+      <Question question="Is it really free?" open>
+        Yes. You can import, edit and download without paying, signing up or getting a watermark.
+      </Question>
+      <Question question="Can I use it on my phone?">
+        No. Chrome extensions like this one need Chrome on a computer. On your phone, send yourself
+        the link and open it later.
+      </Question>
+      <Question question="Will my resume get past an applicant tracking system?">
+        Nobody can honestly promise that. What we can do is give you real, selectable text, plain
+        headings and single-column templates. What you write matters more.
+      </Question>
+      <Question question="Can I download a Word file?">
+        Not at the moment. ProfileToPDF makes PDFs.
+      </Question>
+      <Question question="Will the AI make things up?">
+        It is told not to, but any AI can get a detail wrong. That is why you see its suggestions
+        before they go into your resume. Read each one as if a hiring manager will ask you about it.
+      </Question>
+      <Question question="What happens to my resumes if I uninstall it?">
+        They are deleted with the extension. To keep them, first use "Back up to a file" in Settings.
+      </Question>
+    </div>
+  </section>
 </Base>

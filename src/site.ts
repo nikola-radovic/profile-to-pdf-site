@@ -13,6 +13,8 @@ export const site = {
   store,
   /** The version of the extension the site was checked against, and when. */
   extension: { version: '1.6.1', checked: '2026-12-22' },
+  /** The oldest Chrome the extension runs in. */
+  chrome: 138,
   /** The website ID is shared with another site, so `domains` keeps the counter to this one. */
   counter: {
     src: 'https://cloud.umami.is/script.js',

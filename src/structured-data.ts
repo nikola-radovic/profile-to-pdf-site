@@ -25,7 +25,7 @@ const app = [
       'A free Chrome extension that turns your LinkedIn profile into a PDF resume you can edit.',
     applicationCategory: 'BrowserApplication',
     operatingSystem: 'Windows, macOS, Linux, ChromeOS',
-    browserRequirements: 'Requires Google Chrome 138 or later on a computer',
+    browserRequirements: `Requires Google Chrome ${site.chrome} or later on a computer`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     author: { '@id': maker['@id'] },
   },

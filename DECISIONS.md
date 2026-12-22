@@ -13,3 +13,9 @@
 2026-12-22 | previews | The link-preview picture tags appear once a page has a `preview` in `pages.ts` | A tag for a missing picture is a broken link | Writing the tags now
 2026-12-22 | css | Phone buttons have 8 px of side padding | At 320 px and a 20 px root the text sat 2 px from the edge, off center | Letting the text wrap
 2026-12-22 | tests | "ATS score" is allowed inside quotation marks | Approved text uses it to say what we don't offer | Allowing one page by name
+2026-12-22 | questions | The shared part is one question, `Question.astro`, and its answer stands between the tags | Answers on other pages hold links, which must stay plain text while their page is planned | A list of plain strings
+2026-12-22 | tables | `Table.astro` writes each cell's data label from its column's name | The label and the heading can't drift apart | Labels typed into every cell
+2026-12-22 | facts | The oldest Chrome version moved to `site.ts` | The home page needs it in two places, and the structured data had it too | Writing 138 three times
+2026-12-22 | tailoring | The sentence before and the sentence after are stored whole | Real output may change more than the marked words | One sentence with an insertion
+2026-12-22 | css | The room for the sticky header moved from sections to the page (`scroll-padding-top`) | Going back with Shift+Tab, a question or a picture could sit under the header with its focus hidden | Leaving it for section links only
+2026-12-22 | home | A space follows "Alex Morgan" on the profile card | The check for glued words needs it, and it can't be seen, because the name is its own line | An exception in the check

@@ -1,0 +1,30 @@
+---
+// A table whose rows become cards on a phone. There each cell shows its
+// column's name, which the CSS reads from data-l.
+interface Props {
+  /** The first one heads the row names. It may be empty. */
+  columns: string[];
+  /** Each row starts with its name. */
+  rows: string[][];
+}
+
+const { columns, rows } = Astro.props;
+---
+
+<div class="tablewrap">
+  <table class={`c${columns.length}`}>
+    <thead>
+      <tr>{columns.map((column) => (column ? <th scope="col">{column}</th> : <td />))}</tr>
+    </thead>
+    <tbody>
+      {
+        rows.map(([name, ...cells]) => (
+          <tr>
+            <th scope="row">{name}</th>
+            {cells.map((cell, index) => <td data-l={columns[index + 1]}>{cell}</td>)}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

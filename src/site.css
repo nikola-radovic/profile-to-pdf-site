@@ -93,7 +93,8 @@ h2{font-size:2.625rem;line-height:1.12}
 }
 
 /* ---- full site ---- */
-section[id],article[id]{scroll-margin-top:88px}
+/* room for the header above a section link, and above whatever the keyboard reaches */
+html{scroll-padding-top:88px}
 main section>h2+p,.intro p,.letter p{margin-top:18px}
 nav a[aria-current]{text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}
 strong{color:var(--ink);font-weight:600}

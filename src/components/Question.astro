@@ -1,0 +1,15 @@
+---
+// One question of a list, inside <div class="faq">. The answer is what stands
+// between the tags, so it can hold links.
+interface Props {
+  question: string;
+  open?: boolean;
+}
+
+const { question, open } = Astro.props;
+---
+
+<details class="q" open={open}>
+  <summary>{question}</summary>
+  <p><slot /></p>
+</details>

@@ -22,6 +22,7 @@ Pages at https://profiletopdf.com.
 - `src/pages.ts`: the list of pages. Header, footer, sitemap, structured data and
   tests read it.
 - `src/site.ts`: the shared facts, such as the store address and the version.
+- `src/resumes.ts`: the five templates, each with its picture and its sample PDF.
 - `src/open-checks.ts`: what still blocks publishing.
 - `src/structured-data.ts`: the data for search engines.
 - `src/layouts/Base.astro`: head, header, closing band, footer.
