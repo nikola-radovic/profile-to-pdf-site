@@ -11,10 +11,10 @@ import Table from '../components/Table.astro';
 import Tailoring from '../components/Tailoring.astro';
 import Base from '../layouts/Base.astro';
 import { getPage } from '../pages.ts';
+import { picture } from '../pictures.ts';
 import { resumes } from '../resumes.ts';
 import { longDate, site } from '../site.ts';
 
-const picture = { formats: ['avif' as const], fallbackFormat: 'webp' as const, widths: [400, 700, 1000] };
 // The width of the second and third step. The first is taller than its picture, so that one is drawn wider.
 const stepSizes =
   '(max-width: 640px) calc(100vw - 90px), (max-width: 860px) calc(100vw - 110px), (max-width: 1240px) calc(41.7vw - 92px), 425px';

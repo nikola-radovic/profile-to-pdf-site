@@ -1,0 +1,185 @@
+---
+import { Picture } from 'astro:assets';
+import importScreen from '../assets/import-pdf.png';
+import PageLink from '../components/PageLink.astro';
+import Question from '../components/Question.astro';
+import StoreButton from '../components/StoreButton.astro';
+import Table from '../components/Table.astro';
+import Base from '../layouts/Base.astro';
+import { getPage } from '../pages.ts';
+import { picture } from '../pictures.ts';
+import { longDate } from '../site.ts';
+
+const page = getPage('save-to-pdf');
+---
+
+<Base page="save-to-pdf">
+  <div class="wrap doc">
+    <div class="head">
+      <nav class="crumb" aria-label="Breadcrumb"><PageLink to="home">Home</PageLink> / {page.footer}</nav>
+      <h1>LinkedIn's Save to PDF: where it is, and why it may be missing</h1>
+      <p class="lead">
+        LinkedIn can save your profile as a PDF for free. On a computer, open your profile, click
+        <strong>More</strong> or <strong>Resources</strong> near the top, then
+        <strong>Save to PDF</strong>. If Save to PDF is missing or not working, the usual reasons are
+        the phone app or a language other than English.
+      </p>
+      <p class="small">Checked against LinkedIn's help page on {longDate(page.checked!)}.</p>
+    </div>
+    <nav class="toc" aria-label="On this page">
+      <strong>On this page</strong>
+      <a href="#how-to-save-your-linkedin-profile-as-a-pdf">Download your profile</a>
+      <a href="#save-to-pdf-is-missing-or-not-working">Fix a missing button</a>
+      <a href="#can-i-do-it-on-my-phone">On a phone</a>
+      <a href="#what-the-file-gives-you">What the file gives you</a>
+      <a href="#turn-linkedin-s-pdf-into-a-resume-you-can-edit">Make it a resume</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <article>
+      <section id="how-to-save-your-linkedin-profile-as-a-pdf">
+        <h2>How to save your LinkedIn profile as a PDF</h2>
+        <ol>
+          <li>On a computer, sign in to LinkedIn and click <strong>Me</strong> at the top of the page.</li>
+          <li>Click your profile card to open your profile.</li>
+          <li>
+            In the section with your name and photo, click <strong>More</strong>. On some profiles the
+            button says <strong>Resources</strong>.
+          </li>
+          <li>Click <strong>Save to PDF</strong>. The file is usually named Profile.pdf.</li>
+        </ol>
+        <p>LinkedIn limits this to 200 PDF downloads a month.</p>
+      </section>
+
+      <section id="save-to-pdf-is-missing-or-not-working">
+        <h2>Save to PDF is missing or not working</h2>
+        <Table
+          columns={['What you see', 'Likely reason', 'What to do']}
+          rows={[
+            [
+              'No such option on your phone',
+              'LinkedIn says the feature is not available in its mobile app',
+              'Use a computer',
+            ],
+            [
+              'The option is missing on a computer',
+              'It needs a profile in English, and LinkedIn says it may not be offered to every member',
+              'Check both language settings below',
+            ],
+            [
+              'The PDF has odd or missing characters',
+              'LinkedIn says only English characters are supported',
+              'Set the profile and LinkedIn itself to English',
+            ],
+            [
+              'It worked before and now it does not',
+              'You may have reached the 200 downloads a month',
+              'Wait for the next month',
+            ],
+            [
+              <>No <strong>More</strong> button</>,
+              <>On some profiles it is called <strong>Resources</strong></>,
+              'Look for that name in the same place',
+            ],
+          ]}
+        />
+        <p>
+          <strong>Check two languages, not one.</strong> Your profile has a language, and so does
+          LinkedIn's own interface. LinkedIn says both must be English for the PDF to come out right.
+        </p>
+      </section>
+
+      <section id="can-i-do-it-on-my-phone">
+        <h2>Can I do it on my phone?</h2>
+        <p>
+          Not in the LinkedIn app. LinkedIn's instructions are for a computer. If you are on your phone
+          now, send yourself this page and finish on your computer.
+        </p>
+        <p class="phone"><StoreButton page="save-to-pdf" position="phone" show="send" /></p>
+      </section>
+
+      <section id="what-the-file-gives-you">
+        <h2>What the file gives you</h2>
+        <p>
+          You get your name, headline, contact details, summary, experience and education in LinkedIn's
+          own layout. Before you send it as a resume, know its limits:
+        </p>
+        <ul>
+          <li>
+            <strong>You can't change it in LinkedIn.</strong> To fix a line, you edit your public
+            profile and save again.
+          </li>
+          <li><strong>It lists your Top Skills,</strong> not every skill on your profile.</li>
+          <li>
+            <strong>There is one design.</strong> You can't reorder sections or pick a paper size.
+          </li>
+          <li>
+            <strong>It reads like a profile,</strong> because it is one. "I'm passionate about" works
+            on LinkedIn. A resume needs short lines about what you did.
+          </li>
+        </ul>
+        <p>As a record of your profile, it does the job. As a resume, treat it as a first draft.</p>
+      </section>
+
+      <section id="turn-linkedin-s-pdf-into-a-resume-you-can-edit">
+        <h2>Turn LinkedIn's PDF into a resume you can edit</h2>
+        <p>
+          ProfileToPDF is a free Chrome extension that opens that same file as an editable resume.
+        </p>
+        <div class="duo">
+          <ol>
+            <li>
+              <StoreButton page="save-to-pdf" position="steps" show="link" label="Add ProfileToPDF to Chrome" />.
+            </li>
+            <li>Open it and choose <strong>Import LinkedIn's PDF</strong>.</li>
+            <li>
+              Pick the file LinkedIn gave you. It is read on your computer and never uploaded.
+            </li>
+            <li>
+              Edit the text, choose one of our
+              <PageLink to="templates">single-column resume templates</PageLink>, and download.
+            </li>
+          </ol>
+          <Picture
+            class="shot"
+            src={importScreen}
+            alt="ProfileToPDF asking for the PDF that LinkedIn's Save to PDF downloaded"
+            {...picture}
+            sizes="(max-width: 860px) calc(100vw - 48px), (max-width: 1240px) calc(58.3vw - 56px), 667px"
+          />
+        </div>
+        <p>This way in uses no AI, so it does not depend on how powerful your computer is.</p>
+        <p>
+          <strong>What to expect.</strong> Your roles, education, summary, Top Skills, languages and
+          certifications come across. Your photo and projects do not. Long descriptions arrive with
+          LinkedIn's line breaks, so expect to join a few lines. The file must be LinkedIn's own PDF,
+          saved in English.
+        </p>
+        <p>
+          Want your full skills list as well? ProfileToPDF can also read your profile page directly.
+          See how to <PageLink to="home">turn your LinkedIn profile into a resume</PageLink>.
+        </p>
+      </section>
+
+      <section id="questions">
+        <h2>Questions</h2>
+        <div class="faq">
+          <Question question="Can I use the LinkedIn PDF as my resume?" open>
+            You can, and it is better than nothing. Most people will want to trim it, put it in resume
+            style and choose a cleaner layout first.
+          </Question>
+          <Question question="Can I save someone else's profile?">
+            LinkedIn's help page says yes, with the same button on their profile. For a resume, use only
+            your own.
+          </Question>
+          <Question question="Is there a LinkedIn Resume Builder?">
+            LinkedIn's help page still mentions one, but says it is not currently available to all
+            members. Save to PDF is the option most people will find.
+          </Question>
+          <Question question="Can I get my LinkedIn profile as a Word file?">
+            Save to PDF gives you only a PDF, and ProfileToPDF makes PDFs too.
+          </Question>
+        </div>
+      </section>
+    </article>
+  </div>
+</Base>

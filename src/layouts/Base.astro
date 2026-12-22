@@ -5,6 +5,7 @@ import resume from '../assets/flow.png';
 import PageLink from '../components/PageLink.astro';
 import StoreButton from '../components/StoreButton.astro';
 import { address, getPage, inSearch, pages, type PageId } from '../pages.ts';
+import { picture } from '../pictures.ts';
 import { longDate, site } from '../site.ts';
 import '../site.css';
 import { structuredData } from '../structured-data.ts';
@@ -90,9 +91,7 @@ const current = (id: PageId) => (id === page.id ? 'page' : undefined);
             <Picture
               src={resume}
               alt=""
-              formats={['avif']}
-              fallbackFormat="webp"
-              widths={[400, 700, 1000]}
+              {...picture}
               sizes="(max-width: 860px) 380px, (max-width: 1240px) 38vw, 474px"
             />
           </div>

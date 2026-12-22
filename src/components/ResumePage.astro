@@ -1,6 +1,7 @@
 ---
 // Page one of a template's sample resume, as a picture that opens the whole PDF.
 import { Picture } from 'astro:assets';
+import { picture as settings } from '../pictures.ts';
 import { resumes, type TemplateId } from '../resumes.ts';
 
 interface Props {
@@ -15,5 +16,5 @@ const { picture, pdf } = resumes[template];
 ---
 
 <a class="paper" href={pdf}>
-  <Picture src={picture} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[400, 700, 1000]} sizes={sizes} />
+  <Picture src={picture} alt={alt} {...settings} sizes={sizes} />
 </a>

@@ -19,3 +19,8 @@
 2026-12-22 | tailoring | The sentence before and the sentence after are stored whole | Real output may change more than the marked words | One sentence with an insertion
 2026-12-22 | css | The room for the sticky header moved from sections to the page (`scroll-padding-top`) | Going back with Shift+Tab, a question or a picture could sit under the header with its focus hidden | Leaving it for section links only
 2026-12-22 | home | A space follows "Alex Morgan" on the profile card | The check for glued words needs it, and it can't be seen, because the name is its own line | An exception in the check
+2026-12-22 | pictures | The formats and widths of every picture moved to `src/pictures.ts` | This page would have been the fourth copy | Writing them again
+2026-12-22 | store link | In `StoreButton.astro` the sentence link stands last in the file | A full stop follows it, and anything after the link left a space before the full stop | A separate component for one link
+2026-12-22 | tables | A table cell can be markup, such as a bold word | Two cells of the missing-button table name a button in bold | Cells as HTML in plain strings
+2026-12-22 | save to pdf | The section addresses are the mock-up's | They are approved, and they say what the section holds | Shorter ones
+2026-12-22 | css | The phone button inside the text has narrower sides where large text meets a narrow screen | At 320 px and a 20 px root it ran 22 px past the column. At a 16 px root it matches the mock-up | 8 px at every phone width

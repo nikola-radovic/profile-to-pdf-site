@@ -93,7 +93,7 @@ export const pages: readonly Page[] = [
     modified: '2026-12-22',
     checked: '2026-12-22',
     data: 'article',
-    status: 'planned',
+    status: 'live',
   },
   {
     id: 'about',

@@ -170,6 +170,8 @@ footer nav a:not(.btn){display:block}
 .doc h1,.phead h1,.thero h1{font-size:2.875rem;line-height:1.1}
 .toc{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:32px;font-size:1rem}
 .toc strong{padding:6px 0}.toc a:not(.btn){display:block;padding:6px 0;color:var(--link)}
+/* in the text the phone button has 24 px sides, and less where large text meets a narrow screen */
+article .btn.phone{padding-inline:clamp(8px,(100% - 12em)/2,24px)}
 .duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;margin-block:22px 30px}.duo ol{margin-top:0}
 article>section,.legaltext>h2{margin-top:60px}
 article h2{font-size:1.75rem;line-height:1.2}

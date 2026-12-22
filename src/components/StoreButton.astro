@@ -25,7 +25,6 @@ const count = { 'data-umami-event-page': campaign, 'data-umami-event-position': 
 const store = { href: storeLink(campaign), 'data-umami-event': 'store-click', ...count };
 ---
 
-{show === 'link' && <a {...store}>{label}</a>}
 {(show === 'both' || show === 'store') && <a class="btn desk" {...store}>{label}</a>}
 {
   (show === 'both' || show === 'send') && (
@@ -81,3 +80,6 @@ const store = { href: storeLink(campaign), 'data-umami-event': 'store-click', ..
     });
   }
 </script>
+
+{/* Last, so no space follows it: a full stop may come right after the link. */}
+{show === 'link' && <a {...store}>{label}</a>}

@@ -4,8 +4,8 @@
 interface Props {
   /** The first one heads the row names. It may be empty. */
   columns: string[];
-  /** Each row starts with its name. */
-  rows: string[][];
+  /** Each row starts with its name. A cell with a bold word or a link is markup: <>No <strong>More</strong> button</>. */
+  rows: (string | astroHTML.JSX.Element)[][];
 }
 
 const { columns, rows } = Astro.props;
