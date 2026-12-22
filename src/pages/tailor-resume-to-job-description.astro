@@ -1,0 +1,172 @@
+---
+import PageLink from '../components/PageLink.astro';
+import Question from '../components/Question.astro';
+import StoreButton from '../components/StoreButton.astro';
+import Tailoring from '../components/Tailoring.astro';
+import Base from '../layouts/Base.astro';
+import { getPage } from '../pages.ts';
+import { site } from '../site.ts';
+---
+
+<Base page="tailor">
+  <div class="wrap phead">
+    <div>
+      <nav class="crumb" aria-label="Breadcrumb"><PageLink to="home">Home</PageLink> / {getPage('tailor').footer}</nav>
+      <h1>
+        <span>Tailor your resume to a job description.</span> <span>You decide what's true.</span>
+      </h1>
+      <p class="lead">
+        To tailor a resume to a job description, find what the job asks for, check what your resume
+        already shows, and add what you really have but forgot to mention. ProfileToPDF does the
+        comparing. It asks you about each gap before it writes anything.
+      </p>
+      <div class="acts">
+        <StoreButton page="tailor" position="top" />
+      </div>
+      <p class="small">
+        Free, no account. Uses the AI built into Chrome, on your own computer by default.
+      </p>
+    </div>
+  </div>
+
+  <section class="wrap tailor">
+    <div class="intro">
+      <h2>It asks: do you have this?</h2>
+      <p>
+        Say the job wants Snowflake experience and your resume never mentions it. Some tools would
+        simply add the word. ProfileToPDF asks:
+      </p>
+    </div>
+    <Tailoring />
+    <div class="outcomes">
+      <ul>
+        <li><strong>Yes:</strong> it goes into the rewrite, and you can add it to your skills.</li>
+        <li>
+          <strong>No:</strong> it stays out of the rewrite and out of your skills. You see it listed
+          as a requirement you don't meet, so it won't surprise you in the interview.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap doc solo">
+    <article>
+      <section id="how-it-works">
+        <h2>How it works</h2>
+        <ol>
+          <li>
+            <strong>Bring in the job.</strong> On a LinkedIn job page, click
+            <strong>Tailor to this job</strong>. For a job on any other site, open
+            <strong>Job Match</strong> and paste the description.
+          </li>
+          <li>
+            <strong>See where you stand.</strong> Your resume is compared with up to 15 requirements
+            from the posting: which ones it meets, which are missing and why.
+          </li>
+          <li><strong>Answer the gaps.</strong> Yes or No for each one.</li>
+          <li><strong>Choose what to rewrite.</strong> Your summary, some of your jobs, or both.</li>
+          <li>
+            <strong>Review.</strong> Each new version sits beside your original. Keep it, edit it or
+            turn it down.
+          </li>
+        </ol>
+        <p>
+          With <strong>Tailor to this job</strong>, the result is saved as a new draft named after the
+          role and company, and the resume you started from stays as it was. With
+          <strong>Job Match</strong>, changes go into the draft you have open, and you can undo them.
+        </p>
+      </section>
+
+      <section id="what-it-won-t-do">
+        <h2>What it won't do</h2>
+        <ul>
+          <li>Add a skill you answered No to.</li>
+          <li>Change your resume without showing you first.</li>
+          <li>Apply to jobs for you.</li>
+          <li>
+            Give you an "ATS score". It compares your resume with one job description. It can't see how
+            an employer's system ranks people.
+          </li>
+        </ul>
+      </section>
+
+      <section id="read-every-line-before-you-send-it">
+        <h2>Read every line before you send it</h2>
+        <p>
+          The AI is told to add no employer, date, number or skill you did not confirm. It can still get
+          things wrong. It may also count a requirement as met when your resume barely supports it. If
+          you couldn't explain a line in an interview, take it out.
+        </p>
+      </section>
+
+      <section id="how-to-tailor-a-resume-by-hand">
+        <h2>How to tailor a resume by hand</h2>
+        <p>You don't need a tool for this. It takes longer, but it works:</p>
+        <ol>
+          <li>
+            Copy the job description and mark every hard requirement: skills, tools, years,
+            certificates.
+          </li>
+          <li>Tick the ones your resume already shows.</li>
+          <li>
+            For each one left, ask yourself honestly whether you have done it. Leave it out if you
+            haven't.
+          </li>
+          <li>Add the true ones to the job where you did them, not only to your skills list.</li>
+          <li>
+            Use the employer's words where they are accurate. If they say "forecasting" and you wrote
+            "projections", change it.
+          </li>
+          <li>Move your most relevant points to the top of each job.</li>
+        </ol>
+      </section>
+
+      <section id="what-you-need">
+        <h2>What you need</h2>
+        <ul>
+          <li>
+            Google Chrome {site.chrome} or later on a computer that can run Chrome's built-in AI, which
+            needs at least 22 GB of free disk space.
+            <PageLink to="home" section="requirements">See the full requirements</PageLink>
+          </li>
+          <li>
+            Or your own Google Gemini key. Your resume and the job description text then go to Google.
+            See <PageLink to="about" section="leaves">what leaves your device</PageLink>.
+          </li>
+          <li>At least one job in your resume.</li>
+          <li>
+            One-click reading works on LinkedIn job pages in English. Anywhere else, paste the text, up
+            to 100,000 characters.
+          </li>
+        </ul>
+      </section>
+
+      <section id="questions">
+        <h2>Questions</h2>
+        <div class="faq">
+          <Question question="Can't I just use ChatGPT for this?" open>
+            You can: paste in your resume and the job description and ask. Then you check for invented
+            details yourself, and your resume goes to that service. ProfileToPDF asks about each gap
+            first, shows changes side by side, and by default keeps the work on your computer.
+          </Question>
+          <Question question="Do I need to tailor my resume for every job?">
+            No. Save the effort for jobs you really want. For the rest, one good general version is
+            fine.
+          </Question>
+          <Question question="Is it free?">
+            Yes, with no limit on how many jobs you compare. If you use your own Gemini key, Google's
+            limits and prices apply.
+          </Question>
+          <Question question="Can it write a cover letter too?">
+            Yes. It drafts a letter from your resume and the job description. You can add instructions,
+            then copy it or download it as a PDF. Read it closely before it goes out.
+          </Question>
+          <Question question="Which template should I use?">
+            For online forms, <PageLink to="templates">a single-column template</PageLink> is the safer
+            choice.
+          </Question>
+        </div>
+      </section>
+    </article>
+  </div>
+</Base>
