@@ -1,0 +1,19 @@
+---
+// A link to one of our own pages. While that page is planned it is plain text:
+// an <a> without an address, which browsers treat as text. It becomes a link by
+// itself once pages.ts marks the page live.
+import type { HTMLAttributes } from 'astro/types';
+import { getPage, type PageId } from '../pages.ts';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'href'> {
+  to: PageId;
+  /** A section of that page, without the #. */
+  section?: string;
+}
+
+const { to, section, ...rest } = Astro.props;
+const page = getPage(to);
+const href = page.status === 'live' ? page.path + (section ? `#${section}` : '') : undefined;
+---
+
+<a href={href} {...rest}><slot /></a>

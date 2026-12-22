@@ -1,0 +1,83 @@
+---
+// The way to the Chrome Web Store, tagged with the page. A phone or tablet can't
+// install the extension, so there "Send this to my computer" takes its place.
+// site.css picks one of the two by the main way of pointing, not by width.
+import { address, getPage, type PageId } from '../pages.ts';
+import { storeLink } from '../site.ts';
+
+interface Props {
+  page: PageId;
+  /** Where on the page it stands, for the click counter. */
+  position: string;
+  /**
+   * both: the two buttons, inside an .acts block. store: the store button alone.
+   * send: the phone button alone. link: a store link inside a sentence.
+   */
+  show?: 'both' | 'store' | 'send' | 'link';
+  label?: string;
+}
+
+const { page, position, show = 'both', label = 'Add to Chrome, free' } = Astro.props;
+const { id, campaign } = getPage(page);
+// The not-found page has no address worth sending.
+const share = address(getPage(id === 'not-found' ? 'home' : id));
+const count = { 'data-umami-event-page': campaign, 'data-umami-event-position': position };
+const store = { href: storeLink(campaign), 'data-umami-event': 'store-click', ...count };
+---
+
+{show === 'link' && <a {...store}>{label}</a>}
+{(show === 'both' || show === 'store') && <a class="btn desk" {...store}>{label}</a>}
+{
+  (show === 'both' || show === 'send') && (
+    <button
+      class="btn phone"
+      type="button"
+      aria-live="polite"
+      data-send={share}
+      data-umami-event="send-page-click"
+      {...count}
+    >
+      Send this to my computer
+    </button>
+  )
+}
+{
+  show === 'both' && (
+    <p class="small phone">
+      ProfileToPDF runs in Chrome on a computer. Send yourself the link and pick it up there.
+    </p>
+  )
+}
+
+<script>
+  // Opens the device's share menu. Without one, or when it refuses, the button
+  // copies the page's address instead.
+  for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-send]')) {
+    const url = button.dataset['send'] ?? location.href;
+    let copies = !('share' in navigator);
+    const offerCopy = () => {
+      copies = true;
+      button.textContent = 'Copy the link';
+    };
+    if (copies) offerCopy();
+
+    button.addEventListener('click', async () => {
+      if (!copies) {
+        try {
+          await navigator.share({ title: document.title, url });
+        } catch (error) {
+          // Closing the menu, or a second tap while it opens, is not a refusal.
+          const { name } = error as DOMException;
+          if (name !== 'AbortError' && name !== 'InvalidStateError') offerCopy();
+        }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        button.textContent = 'Link copied';
+      } catch {
+        prompt('Copy the link', url);
+      }
+    });
+  }
+</script>

@@ -1,0 +1,124 @@
+---
+// Everything around a page's own content: head, header, closing band, footer.
+import { Font, Picture } from 'astro:assets';
+import resume from '../assets/flow.png';
+import PageLink from '../components/PageLink.astro';
+import StoreButton from '../components/StoreButton.astro';
+import { address, getPage, inSearch, pages, type PageId } from '../pages.ts';
+import { longDate, site } from '../site.ts';
+import '../site.css';
+import { structuredData } from '../structured-data.ts';
+
+interface Props {
+  page: PageId;
+}
+
+const page = getPage(Astro.props.page);
+const canonical = address(page);
+const data = structuredData(page);
+const menu = pages.filter((entry) => entry.menu);
+const footer = pages.filter((entry) => entry.footer);
+const current = (id: PageId) => (id === page.id ? 'page' : undefined);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{page.title}</title>
+    <meta name="description" content={page.description} />
+    <link rel="canonical" href={canonical} />
+    {!inSearch(page) && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/png" href="/icon128.png" />
+    <Font cssVariable="--font-hanken" preload />
+    <meta property="og:type" content={page.data === 'article' ? 'article' : 'website'} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={canonical} />
+    {
+      page.preview && (
+        <>
+          <meta property="og:image" content={site.url + page.preview.src} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={page.preview.alt} />
+        </>
+      )
+    }
+    <meta name="twitter:card" content={page.preview ? 'summary_large_image' : 'summary'} />
+    {data && <script is:inline type="application/ld+json" set:html={data} />}
+    <script
+      is:inline
+      defer
+      src={site.counter.src}
+      data-website-id={site.counter.websiteId}
+      data-domains={site.counter.domains}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header>
+      <div class="wrap">
+        <PageLink class="name" to="home"><img src="/icon128.png" width="28" height="28" alt="" /><span>Profile<i>to</i><b>PDF</b></span></PageLink>
+        <nav aria-label="Main">
+          {menu.map(({ id, menu }) => <PageLink to={id} aria-current={current(id)}>{menu}</PageLink>)}
+          <StoreButton page={page.id} position="header" show="store" label="Add to Chrome" />
+          <details class="menu">
+            <summary>Menu</summary>
+            <div>
+              {menu.map(({ id, menu }) => <PageLink to={id} aria-current={current(id)}>{menu}</PageLink>)}
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    {
+      page.id !== 'privacy' && (
+        <section class="band">
+          <div class="wrap">
+            <div>
+              <h2>
+                <span>Your profile is already written.</span> <span>Make it a resume.</span>
+              </h2>
+              <p>Free. No account. No watermark.</p>
+              <div class="acts">
+                <StoreButton page={page.id} position="end" />
+              </div>
+            </div>
+            <Picture
+              src={resume}
+              alt=""
+              formats={['avif']}
+              fallbackFormat="webp"
+              widths={[400, 700, 1000]}
+              sizes="(max-width: 860px) 380px, (max-width: 1240px) 38vw, 474px"
+            />
+          </div>
+        </section>
+      )
+    }
+    <footer>
+      <div class="wrap">
+        <div>
+          <PageLink class="name" to="home"><img src="/icon128.png" width="28" height="28" alt="" /><span>Profile<i>to</i><b>PDF</b></span></PageLink>
+          <p>ProfileToPDF turns your LinkedIn profile into a PDF resume.</p>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+        <nav aria-label="Footer">
+          {footer.map(({ id, footer }) => <PageLink to={id}>{footer}</PageLink>)}
+        </nav>
+        <div class="legal">
+          <p>
+            ProfileToPDF is an independent product by {site.maker}. It is not affiliated with,
+            endorsed by or sponsored by LinkedIn. LinkedIn is a trademark of LinkedIn Corporation.
+          </p>
+          <p>
+            Checked against <a href={site.store}>ProfileToPDF version {site.extension.version}</a> on {longDate(site.extension.checked)}.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

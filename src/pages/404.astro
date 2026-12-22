@@ -1,0 +1,19 @@
+---
+import PageLink from '../components/PageLink.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base page="not-found">
+  <div class="wrap doc lost">
+    <div class="head"><h1>This page isn't here</h1></div>
+    <article>
+      <p>The address may have changed, or it may have a typo. Try one of these:</p>
+      <ul>
+        <li><PageLink to="home">Turn your LinkedIn profile into a resume</PageLink></li>
+        <li><PageLink to="templates">See the resume templates</PageLink></li>
+        <li><PageLink to="tailor">Tailor a resume to a job description</PageLink></li>
+        <li><PageLink to="save-to-pdf">Get help with LinkedIn's Save to PDF</PageLink></li>
+      </ul>
+    </article>
+  </div>
+</Base>
