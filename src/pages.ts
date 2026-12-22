@@ -64,7 +64,7 @@ export const pages: readonly Page[] = [
     published: '2026-12-22',
     modified: '2026-12-22',
     data: 'page',
-    status: 'planned',
+    status: 'live',
   },
   {
     id: 'tailor',

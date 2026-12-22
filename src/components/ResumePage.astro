@@ -9,12 +9,14 @@ interface Props {
   alt: string;
   /** How wide the picture is drawn, for the browser's choice of file. */
   sizes: string;
+  /** A picture waits until it is nearly in view, unless this says "eager". */
+  loading?: 'eager' | 'lazy';
 }
 
-const { template, alt, sizes } = Astro.props;
+const { template, alt, sizes, loading = 'lazy' } = Astro.props;
 const { picture, pdf } = resumes[template];
 ---
 
 <a class="paper" href={pdf}>
-  <Picture src={picture} alt={alt} {...settings} sizes={sizes} />
+  <Picture src={picture} alt={alt} {...settings} sizes={sizes} loading={loading} />
 </a>

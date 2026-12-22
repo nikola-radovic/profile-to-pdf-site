@@ -24,3 +24,4 @@
 2026-12-22 | tables | A table cell can be markup, such as a bold word | Two cells of the missing-button table name a button in bold | Cells as HTML in plain strings
 2026-12-22 | save to pdf | The section addresses are the mock-up's | They are approved, and they say what the section holds | Shorter ones
 2026-12-22 | css | The phone button inside the text has narrower sides where large text meets a narrow screen | At 320 px and a 20 px root it ran 22 px past the column. At a 16 px root it matches the mock-up | 8 px at every phone width
+2026-12-22 | templates | `ResumePage.astro` takes `loading`, and a picture is lazy unless the page says "eager" | The first of the five loads at once here, and the three in Home's templates block wait | A second picture component for one page

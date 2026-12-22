@@ -1,0 +1,174 @@
+---
+import PageLink from '../components/PageLink.astro';
+import Question from '../components/Question.astro';
+import ResumePage from '../components/ResumePage.astro';
+import StoreButton from '../components/StoreButton.astro';
+import Table from '../components/Table.astro';
+import Base from '../layouts/Base.astro';
+import { getPage } from '../pages.ts';
+import { resumes } from '../resumes.ts';
+
+const situations = [
+  ['Uploading to an online application form', 'Flow or Anchor'],
+  ['A clean page with a centered name', 'Stack'],
+  ['Emailing it to a person, with education up front', 'Split'],
+  ['Showing a long, steady career', 'Timeline'],
+  ['You want a photo on it', 'Anchor or Timeline'],
+];
+
+const templates = [
+  {
+    id: 'flow',
+    heading: 'plain and hard to get wrong',
+    text: "Single column. Your name and job title at the top left, contact details in a compact row, clear rules between sections. No icons, no photo. If you can't decide, use this one.",
+  },
+  {
+    id: 'anchor',
+    heading: 'contact details first',
+    text: 'Single column. Labeled contact details under your name, then your summary and experience. Skills, certifications and languages share one compact section at the end. It has room for a photo and leaves out your headline.',
+  },
+  {
+    id: 'stack',
+    heading: 'centered and airy',
+    text: 'Single column. Your name and title in the center, small contact icons, and more space around each job. It can run a page longer than Flow or Anchor.',
+  },
+  {
+    id: 'split',
+    heading: 'the whole picture at a glance',
+    text: 'Two columns. Contact details, education and skills on the left, your summary and experience on the right. Good for sending to a person. It leaves out your headline.',
+  },
+  {
+    id: 'timeline',
+    heading: 'your career as a line',
+    text: 'Two columns. Your jobs run down a timeline, with your summary and skills beside them. It has room for a photo.',
+  },
+] as const;
+
+// How wide the pictures are drawn. Stack has a row of its own, so its picture is wider.
+const sizes = {
+  half: '(max-width: 640px) calc(100vw - 48px), (max-width: 1240px) calc(50vw - 56px), 564px',
+  wide: '(max-width: 640px) calc(100vw - 48px), (max-width: 1240px) calc(58.3vw - 65px), 658px',
+};
+---
+
+<Base page="templates">
+  <div class="wrap phead">
+    <nav class="crumb" aria-label="Breadcrumb"><PageLink to="home">Home</PageLink> / {getPage('templates').footer}</nav>
+    <h1>Five free resume templates, three of them single-column</h1>
+    <p class="lead">
+      Open each one as a finished PDF before you decide. Then fill it from your LinkedIn profile, or
+      type your details in. No watermark, no account.
+    </p>
+    <div class="acts">
+      <StoreButton page="templates" position="top" />
+    </div>
+    <p class="small">All samples show Alex Morgan, an invented person.</p>
+  </div>
+
+  <div class="wrap doc solo pick">
+    <article>
+      <section>
+        <h2>Which one should I pick?</h2>
+        <Table columns={['Your situation', 'Choose']} rows={situations} />
+      </section>
+    </article>
+  </div>
+
+  <div class="wrap five">
+    {
+      templates.map(({ id, heading, text }, index) => (
+        <article class={`t-${id}`} id={id}>
+          <ResumePage
+            template={id}
+            alt={`Page one of the ${resumes[id].name} resume template, filled in for Alex Morgan`}
+            sizes={id === 'stack' ? sizes.wide : sizes.half}
+            loading={index === 0 ? 'eager' : 'lazy'}
+          />
+          <div>
+            <h2>{resumes[id].name}: {heading}</h2>
+            <p>{text}</p>
+            <p><a href={resumes[id].pdf}>Open the {resumes[id].name} sample (PDF)</a></p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="wrap doc solo">
+    <article>
+      <section id="one-column-or-two">
+        <h2>One column or two?</h2>
+        <p>
+          For online forms, choose one column. Many employers use software that pulls the text out of
+          your PDF, and columns can confuse it.
+        </p>
+        <p>
+          We tried it on our own files. When a Mac's built-in PDF reader pulled the text from our
+          Timeline template, it put the "Work Experience" heading in the middle of the contact
+          details. Flow and Anchor kept every section and job in order, though a few dates landed
+          below their job.
+        </p>
+        <p>
+          That doesn't make two columns wrong. A person reading your PDF sees the page exactly as you
+          designed it.
+        </p>
+      </section>
+
+      <section id="what-you-can-change">
+        <h2>What you can change</h2>
+        <ul>
+          <li><strong>Color:</strong> eight accent colors, all easy to read on white.</li>
+          <li><strong>Paper:</strong> US Letter or A4.</li>
+          <li>
+            <strong>Sections:</strong> drag Experience, Education, Projects, Skills, Certifications
+            and Languages into your order, or hide any of them. In Split and Timeline, each section
+            stays in its own column.
+          </li>
+          <li><strong>Template:</strong> switch any time. Your text stays put.</li>
+        </ul>
+        <p>
+          Every PDF contains real text that can be selected and searched. Your email, website and
+          LinkedIn address are links.
+        </p>
+      </section>
+
+      <section id="good-to-know">
+        <h2>Good to know</h2>
+        <ul>
+          <li>
+            <strong>Length is up to you.</strong> ProfileToPDF shows the page count but does not
+            squeeze your resume onto one page. Our sample has four jobs. It fits on one page in Flow,
+            Anchor and Timeline, and takes two in Stack and Split. Hide older jobs to shorten yours.
+          </li>
+          <li>
+            <strong>There is no Word or Google Docs version.</strong> You edit in the extension and
+            download a PDF.
+          </li>
+          <li>
+            <strong>Photos are optional.</strong> In the US, UK and Canada, resumes usually go without
+            one.
+          </li>
+        </ul>
+      </section>
+
+      <section id="questions">
+        <h2>Questions</h2>
+        <div class="faq">
+          <Question question="Are the templates really free?" open>
+            Yes, all five, with no watermark on the page. The file's hidden properties name
+            ProfileToPDF as the program that made it, as most PDF tools do.
+          </Question>
+          <Question question="Are they ATS-friendly?">
+            Flow, Anchor and Stack are single-column with standard headings, which is what that phrase
+            usually means. No template can guarantee how an employer's software will treat you.
+          </Question>
+          <Question question="How do I fill one from LinkedIn?">
+            Import your profile page with one click, or use
+            <PageLink to="save-to-pdf">LinkedIn's own PDF</PageLink>. Then
+            <PageLink to="tailor">tailor it to a job description</PageLink> if you like.
+          </Question>
+        </div>
+      </section>
+    </article>
+  </div>
+</Base>

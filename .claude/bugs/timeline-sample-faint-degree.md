@@ -1,0 +1,9 @@
+# The degree in the Timeline sample is almost unreadable
+
+**What you see.** In the Timeline sample, under Education, "Master of Science in Computer Science" is a hairline-thin italic. On white it looks like pale grey, far lighter than every other line. It shows in the PDF and in its picture, on /resume-templates/ and in Home's templates block.
+
+**Reproduce.** Open /samples/alex-morgan-timeline.pdf and look at Education.
+
+**Cause.** The PDF embeds the font Montserrat-ThinItalic for that one line. The site only shows the file. The extension that made it ships a thin italic where a regular one is meant.
+
+**Where to look.** The font has to be fixed in the extension first. Then export the sample again and replace public/samples/alex-morgan-timeline.pdf and src/assets/timeline.png together. The `pictures` entry in src/open-checks.ts already holds publishing until the final pictures are in.
