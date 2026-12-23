@@ -12,6 +12,7 @@ Pages at https://profiletopdf.com.
 | `npm run typecheck` | Checks the code |
 | `npm test` | Builds the site, then checks the built pages |
 | `npm run ready` | Lists what blocks publishing, and fails while there is anything |
+| `npm run policy -- <extension folder>` | Copies the privacy policy from the extension's repository |
 | `npm run build`, `npm run preview` | Builds the site, shows the built site |
 | `node scripts/compare-text.mjs <approved.html> <built.html>` | Every difference in visible text |
 
@@ -26,6 +27,8 @@ Pages at https://profiletopdf.com.
 - `src/pictures.ts`: the formats and widths of every picture.
 - `src/open-checks.ts`: what still blocks publishing.
 - `src/structured-data.ts`: the data for search engines.
+- `src/policy/`: the privacy policy and where it came from. `npm run policy` writes
+  both files. A test fails when the text is changed by hand.
 - `src/layouts/Base.astro`: head, header, closing band, footer.
 - `src/components/`: `StoreButton`, `PageLink`, and the parts pages share.
 - `src/pages/`: one file per address.

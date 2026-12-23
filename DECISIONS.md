@@ -27,3 +27,10 @@
 2026-12-22 | templates | `ResumePage.astro` takes `loading`, and a picture is lazy unless the page says "eager" | The first of the five loads at once here, and the three in Home's templates block wait | A second picture component for one page
 2026-12-23 | tests | The small readers for a single page's tests are in `tests/page.mjs`. The four older test files keep their own | Two more pages would have made six copies | Moving the older ones in this change too
 2026-12-23 | about | The narrow row names on phones stay as approved. The ticket `phone-table-row-names` now covers these tables too | The mock-up does the same | Changing the widths here
+2026-12-23 | feature/privacy-page | Unlocked the test tests/privacy.test.mjs during the feature | Adds cases for wrong nesting and disguised headings that the security pass got through the script. The attribute sweep now puts each tag where it may stand | keeping the test as it was
+2026-12-23 | feature/privacy-page | Changed the unlocked test tests/privacy.test.mjs again | Adds one case the review asked for: a last paragraph that is not closed | leaving the second change without a reason
+2026-12-23 | policy | The script knows every tag, its place and its attributes, and stops at anything else | The page writes the copied HTML out as it is. A new kind of tag in the policy is then a choice, not an accident | Cleaning up what it does not know
+2026-12-23 | policy | An address in the policy is any `https` or `mailto` one | A change shows up in `git diff src/policy`, and only the owner can write the original | Listing today's two addresses in the script
+2026-12-23 | policy | A heading's address leaves out its number | A link still works when the sections are numbered anew | "2-data-usage"
+2026-12-23 | policy | The recorded commit is the one that last changed the policy file | It stays the same while other files of the extension change | The newest commit there
+2026-12-23 | policy | The page's date is `updated` in `src/policy/source.json`. The script fills in the original's own date | One place to set the final date, after the last copy | The date typed on the page

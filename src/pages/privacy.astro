@@ -1,0 +1,52 @@
+---
+// The policy itself is a copy: src/policy/policy.html, written by "npm run policy".
+// Only the opening and the section "This website" are written here.
+import PageLink from '../components/PageLink.astro';
+import Base from '../layouts/Base.astro';
+import { getPage } from '../pages.ts';
+import policy from '../policy/policy.html?raw';
+import source from '../policy/source.json';
+import { site } from '../site.ts';
+
+// "This website" goes right before the policy's last section.
+const contact = policy.indexOf('<h2 id="contact-us">');
+if (contact < 0) throw new Error('src/policy/policy.html has no section "Contact Us"');
+---
+
+<Base page="privacy">
+  <div class="wrap doc solo">
+    <div class="head">
+      <nav class="crumb" aria-label="Breadcrumb"><PageLink to="home">Home</PageLink> / {getPage('privacy').footer}</nav>
+      <h1>Privacy policy</h1>
+      <p class="lead">
+        <strong>In short:</strong> your resume stays in your browser by default. Anonymous usage
+        statistics are on until you turn them off. If you add your own Gemini key, the text the AI
+        works on goes to Google.
+      </p>
+      <p class="small">Last Updated: {source.updated}</p>
+    </div>
+    <article class="legaltext">
+      <Fragment set:html={policy.slice(0, contact)} />
+      <h2 id="this-website">This website</h2>
+      <p>
+        This section covers the website {site.domain}. The rest of this policy covers the Extension.
+      </p>
+      <p>
+        The website has no accounts and no forms, and it sets no cookies. It counts visits with Umami
+        Cloud, a page counter. For each page view, the counter records the page's address and title,
+        the page you came from, your browser, operating system, device type, screen size and language,
+        and your approximate location (country, region and city). It also counts clicks on the links to
+        the Chrome Web Store and on "Send this to my computer", with the page and position of the
+        button.
+      </p>
+      <p>
+        To tell visitors apart without a cookie, Umami makes an anonymous code from your internet
+        address and your browser's identification string. The code changes every month. Umami says this
+        is not a guarantee of absolute anonymity. Umami's servers and the company that hosts this
+        website may keep your internet address in their technical logs.
+      </p>
+      <p>The website and the Extension do not share data with each other.</p>
+      <Fragment set:html={policy.slice(contact)} />
+    </article>
+  </div>
+</Base>
