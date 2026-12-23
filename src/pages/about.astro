@@ -1,0 +1,150 @@
+---
+import PageLink from '../components/PageLink.astro';
+import Table from '../components/Table.astro';
+import Base from '../layouts/Base.astro';
+import { getPage } from '../pages.ts';
+import { site } from '../site.ts';
+
+const permissions = [
+  ['Side panel', 'To show your resume next to the page'],
+  ['Storage', 'To keep your drafts and settings in your browser'],
+  ['Scripting', 'To read the LinkedIn tab when you ask it to'],
+  ['linkedin.com', 'To read your profile, or a job posting, when you click'],
+  ['licdn.com', "To load your profile photo. This is LinkedIn's image server"],
+  ['google-analytics.com', 'To send the usage statistics, if they are on'],
+  ['generativelanguage.googleapis.com', 'To reach Gemini, if you add your own key'],
+];
+---
+
+<Base page="about">
+  <div class="wrap doc solo">
+    <div class="head">
+      <nav class="crumb" aria-label="Breadcrumb"><PageLink to="home">Home</PageLink> / {getPage('about').footer}</nav>
+      <h1>Who makes ProfileToPDF, and how to check what it does</h1>
+      <p class="lead">
+        A resume holds your name, phone number and work history. You should know who is handling it.
+        Here is who makes ProfileToPDF, what can leave your computer, and how to check for yourself.
+      </p>
+    </div>
+    <article>
+      <section id="maker">
+        <h2>Who makes it</h2>
+        <p>ProfileToPDF is made by {site.maker}, an independent developer.</p>
+        <blockquote class="letter">
+          <p>
+            Every time I needed to send my CV with a job application, the last one I had made was out
+            of date. I usually ended up paying for some other service just to edit it.
+          </p>
+          <p>
+            But I keep my LinkedIn profile up to date, so everything I needed was already there. Why
+            maintain both? Now I update my profile, and when I need a CV, it's a few clicks away. And
+            it's free.
+          </p>
+          <p class="sign">Nikola</p>
+        </blockquote>
+        <p>
+          Write to <a href={`mailto:${site.email}`}>{site.email}</a> with a question, a problem or a
+          doubt about anything on this page.
+        </p>
+      </section>
+
+      <section id="leaves">
+        <h2>What can leave your computer</h2>
+        <p>
+          By default, your profile, resume and job descriptions are stored and processed on your own
+          computer. We run no server that receives them. These are the exceptions:
+        </p>
+        <Table
+          columns={['What', 'When', 'Where it goes', 'Your choice']}
+          rows={[
+            [
+              <><mark>Anonymous usage statistics</mark>: which features were used, which errors happened, your Chrome version, a random ID</>,
+              'On by default',
+              'Google Analytics',
+              'Turn off "Share anonymous usage statistics" in Settings',
+            ],
+            [
+              <><mark>The text the AI works on</mark>, such as your profile page, resume and job description</>,
+              'Only if you choose Gemini and save your own key',
+              'Google',
+              'Keep the built-in AI, which is the default',
+            ],
+          ]}
+        />
+        <p>Three smaller things, so nothing surprises you:</p>
+        <ul>
+          <li>
+            If your resume uses your LinkedIn photo, the picture loads from LinkedIn's image server.
+          </li>
+          <li>Chrome itself downloads its AI model, the first time and when Google updates it.</li>
+          <li>
+            When you remove ProfileToPDF, Chrome may open a short feedback form. Answering is up to
+            you.
+          </li>
+        </ul>
+      </section>
+
+      <section id="check">
+        <h2>Check it yourself</h2>
+        <p>You don't have to take our word for it.</p>
+        <ol>
+          <li>
+            In ProfileToPDF, open Settings and turn off
+            <strong>Share anonymous usage statistics</strong>.
+          </li>
+          <li>
+            Right-click inside the ProfileToPDF panel and choose <strong>Inspect</strong>. Open the
+            <strong>Network</strong> tab.
+          </li>
+          <li>Import LinkedIn's PDF, edit something, and download your resume.</li>
+          <li>
+            Read the list. With statistics off and no Gemini key, nothing should go to Google.
+          </li>
+        </ol>
+        <p>For a second test, turn off Wi-Fi and do step 3 again.</p>
+      </section>
+
+      <section id="what-each-permission-is-for">
+        <h2>What each permission is for</h2>
+        <Table columns={['Chrome permission', 'Why ProfileToPDF has it']} rows={permissions} />
+        <p>It asks for no other sites, and it can't see your other tabs' content.</p>
+      </section>
+
+      <section id="profiletopdf-and-linkedin">
+        <h2>ProfileToPDF and LinkedIn</h2>
+        <p>ProfileToPDF is an independent product and is not affiliated with LinkedIn.</p>
+        <p>
+          Here is exactly what it does there. When you click <strong>Extract</strong>, it scrolls the
+          profile you have open, opens that profile's own section pages in the same tab, reads the
+          contact window and returns. When you click <strong>Tailor to this job</strong>, it reads that
+          one posting. It reads nothing from LinkedIn's pages before you click, opens no other profiles,
+          and sends no messages or requests in your name.
+        </p>
+        <p>
+          You can also skip Extract and import
+          <PageLink to="save-to-pdf">LinkedIn's own PDF</PageLink> instead.
+        </p>
+      </section>
+
+      <section id="what-it-doesn-t-do-well-yet">
+        <h2>What it doesn't do well yet</h2>
+        <ul>
+          <li>It works best with English profiles and job posts.</li>
+          <li>It makes PDFs, not Word files.</li>
+          <li>It doesn't fit a resume to one page for you.</li>
+          <li>The built-in AI needs a fairly strong computer.</li>
+          <li>AI makes mistakes. Read what it suggests.</li>
+        </ul>
+      </section>
+
+      <section id="could-any-of-this-change">
+        <h2>Could any of this change?</h2>
+        <p>
+          Yes, with an update. If what the extension stores or sends changes, the privacy policy
+          changes too, with a new date at the top.
+        </p>
+        <p><PageLink to="privacy">Read the privacy policy</PageLink></p>
+      </section>
+    </article>
+  </div>
+</Base>

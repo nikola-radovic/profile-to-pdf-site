@@ -25,3 +25,5 @@
 2026-12-22 | save to pdf | The section addresses are the mock-up's | They are approved, and they say what the section holds | Shorter ones
 2026-12-22 | css | The phone button inside the text has narrower sides where large text meets a narrow screen | At 320 px and a 20 px root it ran 22 px past the column. At a 16 px root it matches the mock-up | 8 px at every phone width
 2026-12-22 | templates | `ResumePage.astro` takes `loading`, and a picture is lazy unless the page says "eager" | The first of the five loads at once here, and the three in Home's templates block wait | A second picture component for one page
+2026-12-23 | tests | The small readers for a single page's tests are in `tests/page.mjs`. The four older test files keep their own | Two more pages would have made six copies | Moving the older ones in this change too
+2026-12-23 | about | The narrow row names on phones stay as approved. The ticket `phone-table-row-names` now covers these tables too | The mock-up does the same | Changing the widths here
