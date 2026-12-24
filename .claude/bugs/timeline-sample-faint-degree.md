@@ -6,4 +6,6 @@
 
 **Cause.** The PDF embeds the font Montserrat-ThinItalic for that one line. The site only shows the file. The extension that made it ships a thin italic where a regular one is meant.
 
-**Where to look.** The font has to be fixed in the extension first. Then export the sample again and replace public/samples/alex-morgan-timeline.pdf and src/assets/timeline.png together. The `pictures` entry in src/open-checks.ts already holds publishing until the final pictures are in.
+**Where to look.** The font has to be fixed in the extension first. Then export the sample again and replace public/samples/alex-morgan-timeline.pdf and src/assets/timeline.png together.
+
+**Update, 2026-12-24.** The sample was exported again with version 1.6.1 and the line is still a hairline. The `pictures` entry in src/open-checks.ts is gone, so nothing holds publishing for this any more.

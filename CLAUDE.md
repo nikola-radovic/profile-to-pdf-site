@@ -13,6 +13,7 @@ Pages at https://profiletopdf.com.
 | `npm test` | Builds the site, then checks the built pages |
 | `npm run ready` | Lists what blocks publishing, and fails while there is anything |
 | `npm run policy -- <extension folder>` | Copies the privacy policy from the extension's repository |
+| `npm run previews` | Builds the site, then makes each page's link-preview picture with the installed Chrome |
 | `npm run build`, `npm run preview` | Builds the site, shows the built site |
 | `node scripts/compare-text.mjs <approved.html> <built.html>` | Every difference in visible text |
 
@@ -48,7 +49,9 @@ title a second time.
    plain text. They become links by themselves.
 4. Link to the store with `StoreButton`. Give each one its own position.
 5. Set the page's status to `live`.
-6. Go through "Page done" below.
+6. Choose its resume in `scripts/previews.mjs`, add `preview` to its entry, and run
+   `npm run previews`. Do that again when a headline changes.
+7. Go through "Page done" below.
 
 The tests cover the new page without a change.
 

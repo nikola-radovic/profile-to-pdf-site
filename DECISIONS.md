@@ -34,3 +34,10 @@
 2026-12-23 | policy | A heading's address leaves out its number | A link still works when the sections are numbered anew | "2-data-usage"
 2026-12-23 | policy | The recorded commit is the one that last changed the policy file | It stays the same while other files of the extension change | The newest commit there
 2026-12-23 | policy | The page's date is `updated` in `src/policy/source.json`. The script fills in the original's own date | One place to set the final date, after the last copy | The date typed on the page
+2026-12-24 | pictures | Pictures get a fourth width, 1500 px | The screens are now at double density, and a sharp display would still have got the 1000 px version | Keeping three widths
+2026-12-24 | home | The profile card sits 28 px higher in the wide layout, and larger text gets more room above it | The sample's new LinkedIn address is longer, and the card covered its last letter | Hiding the end of the line
+2026-12-24 | home | The three yellow marks keep their positions | Measured on the new Anchor page, each covers its line at every width from 320 to 1440 px | Moving them by a fraction of a pixel
+2026-12-24 | previews | A preview shows the whole resume page, not a cropped one | Nothing is cut off, and it reads as a page at a small size | Letting the page run off the edge, like the closing band
+2026-12-24 | previews | The script reads each headline from the built page | A changed headline can't differ from its picture's source | Typing the headlines in the script
+2026-12-24 | rewrite | The Tailoring part keeps its stand-in sentence and the `rewrite` check stays open | None of three real runs gave a rewrite without added claims | Using the closest one, or cutting its extra words
+2026-12-24 | pages | `modified` is 2026-12-24 on the four pages whose pictures changed | The sitemap and the article data give this date | Leaving the date of the first version

@@ -33,9 +33,14 @@ export interface Page {
   data: 'app' | 'article' | 'page' | 'none';
   /** A planned page is not finished: links to it are plain text, and search engines are kept out. */
   status: 'live' | 'planned';
-  /** The 1200 x 630 link-preview picture in public/. Set it once the file exists. */
+  /** The 1200 x 630 link-preview picture in public/. `npm run previews` makes it. */
   preview?: { src: string; alt: string };
 }
+
+const preview = (id: PageId) => ({
+  src: `/og/${id}.png`,
+  alt: "The page's headline beside page one of Alex Morgan's finished resume",
+});
 
 export const pages: readonly Page[] = [
   {
@@ -47,10 +52,11 @@ export const pages: readonly Page[] = [
     campaign: 'home',
     footer: 'Home',
     published: '2026-12-22',
-    modified: '2026-12-22',
+    modified: '2026-12-24',
     checked: '2026-12-22',
     data: 'app',
     status: 'live',
+    preview: preview('home'),
   },
   {
     id: 'templates',
@@ -62,9 +68,10 @@ export const pages: readonly Page[] = [
     menu: 'Templates',
     footer: 'Resume templates',
     published: '2026-12-22',
-    modified: '2026-12-22',
+    modified: '2026-12-24',
     data: 'page',
     status: 'live',
+    preview: preview('templates'),
   },
   {
     id: 'tailor',
@@ -76,9 +83,10 @@ export const pages: readonly Page[] = [
     menu: 'Tailor to a job',
     footer: 'Tailor to a job description',
     published: '2026-12-22',
-    modified: '2026-12-22',
+    modified: '2026-12-24',
     data: 'article',
     status: 'live',
+    preview: preview('tailor'),
   },
   {
     id: 'save-to-pdf',
@@ -90,10 +98,11 @@ export const pages: readonly Page[] = [
     menu: 'Save to PDF help',
     footer: 'LinkedIn Save to PDF',
     published: '2026-12-22',
-    modified: '2026-12-22',
+    modified: '2026-12-24',
     checked: '2026-12-22',
     data: 'article',
     status: 'live',
+    preview: preview('save-to-pdf'),
   },
   {
     id: 'about',
@@ -108,6 +117,7 @@ export const pages: readonly Page[] = [
     modified: '2026-12-22',
     data: 'page',
     status: 'live',
+    preview: preview('about'),
   },
   {
     id: 'privacy',
@@ -121,6 +131,7 @@ export const pages: readonly Page[] = [
     modified: '2026-12-22',
     data: 'page',
     status: 'live',
+    preview: preview('privacy'),
   },
   {
     id: 'not-found',

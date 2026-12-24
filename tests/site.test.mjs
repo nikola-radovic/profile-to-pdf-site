@@ -139,6 +139,25 @@ rule('pictures: each has a description and a size', () =>
     }
   }));
 
+rule('pictures: each page in the sitemap has its own 1200 x 630 link preview', function* () {
+  const used = new Set();
+  yield* onEachPage(function* ({ page, root }) {
+    if (!inSearch(page)) return;
+    const meta = (name) => root.querySelector(`meta[property="${name}"], meta[name="${name}"]`)?.getAttribute('content');
+    const image = meta('og:image');
+    if (!image?.startsWith(`${site.url}/`)) { yield 'it has no link preview'; return; }
+    if (used.has(image)) yield `${image} belongs to another page`;
+    used.add(image);
+    const file = join(dist, fileOf(new URL(image).pathname));
+    // A PNG keeps its width and height in bytes 16 to 23.
+    const png = existsSync(file) ? readFileSync(file) : Buffer.alloc(24);
+    const size = `${png.readUInt32BE(16)} x ${png.readUInt32BE(20)}`;
+    if (size !== '1200 x 630' || size !== `${meta('og:image:width')} x ${meta('og:image:height')}`) yield `${image} is ${size}`;
+    if (!meta('og:image:alt')) yield 'the link preview has no description';
+    if (meta('twitter:card') !== 'summary_large_image') yield 'the link preview is shown small';
+  });
+});
+
 rule('privacy: nothing loads from another host, except the counter', function* () {
   yield* onEachPage(function* ({ root }) {
     for (const { element, value } of addresses(root)) {
