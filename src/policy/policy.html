@@ -81,7 +81,8 @@
             and the ones it misses. When some are missing, "Fix Gaps" asks whether you have each unmatched requirement, and uses AI to work
             only the ones you confirm into your resume; the ones you do not have are listed, left out of the AI rewrite and never added to your skills.
             Before you answer, every unmatched requirement is sent to the AI model, to suggest a skill name for
-            each. You review the proposed changes beside the original text before applying them. A check on your
+            each. You review the proposed rewrites beside the original text before applying them; a skill you tick can be
+            added without a rewrite. A check on your
             device, with no AI, looks for numbers and capitalized names that neither the original text nor a
             requirement you confirmed holds. The review marks a rewrite in which it finds one, and leaves it
             unticked; the check can miss some.</p>
@@ -148,8 +149,9 @@
             <li><strong>Magic Wand and bullet rewrites:</strong> the text being rewritten, and your custom instruction
                 if you typed one.</li>
             <li><strong>Job Match and Tailor to this job:</strong> the job description, without the company, benefits, pay and
-                legal text the Extension recognizes and leaves out, and from your resume the summary, skills, job
-                titles, employers, job descriptions, projects, certifications and education.</li>
+                legal text the Extension recognizes and leaves out, nor a list of duties when it also recognizes a list
+                of requirements, and from your resume the title, location, languages, summary, skills, job
+                titles, employers, job dates, job descriptions, projects, certifications and education.</li>
             <li><strong>Fix Gaps:</strong> first the text of every unmatched requirement, before you answer; then the
                 requirements you confirmed, with the summary and the jobs you picked to rewrite (title, employer and
                 description).</li>
@@ -160,8 +162,8 @@
         </ul>
         <p>These requests do not include your photo, or the email, phone and website fields of your resume. When you
             leave the key field with a key in it, or change the Gemini model, the Extension also sends Google a short test
-            request with the key and none of your data. Choosing the built-in AI again, or pressing "Remove key", stops
-            these requests. Emptying the key field alone does not remove the saved key.</p>
+            request with the key and none of your data. Choosing the built-in AI again, pressing "Remove key", or
+            emptying the key field and leaving it, stops these requests. The last two also remove the saved key.</p>
         <p>Your API key and selected model are stored locally in <code>chrome.storage.local</code> and are never shared
             with us. Please refer to
             <a href="https://ai.google.dev/terms" target="_blank" rel="noopener noreferrer">Google's AI terms</a>
@@ -183,7 +185,7 @@
                 events cover opening the Extension, and opening your LinkedIn profile with its button or with "Get started"; starting,
                 completing or failing a profile extraction; an import that ends with a section not read in full, and
                 retrying that section; starting, completing or failing an import of LinkedIn's PDF; the on-device
-                AI model being unavailable, and its download starting, finishing or being cancelled; the option you
+                AI model being unavailable, and its download starting, finishing, failing or being cancelled; the option you
                 choose on the screen shown when the built-in AI is unavailable; saving the contact details the
                 Extension offers to remember; running a job
                 match, applying gap fixes, starting, and saving, a resume tailored to a LinkedIn job posting,

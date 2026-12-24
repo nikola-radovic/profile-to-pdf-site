@@ -77,10 +77,10 @@ const current = (id: PageId) => (id === page.id ? 'page' : undefined);
     <main id="main"><slot /></main>
     {
       page.id !== 'privacy' && (
-        <section class="band">
+        <section class="band" aria-labelledby="closing">
           <div class="wrap">
             <div>
-              <h2>
+              <h2 id="closing">
                 <span>Your profile is already written.</span> <span>Make it a resume.</span>
               </h2>
               <p>Free. No account. No watermark.</p>

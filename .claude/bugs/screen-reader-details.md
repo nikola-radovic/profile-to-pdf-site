@@ -1,5 +1,9 @@
-# Three small things for screen readers
+# Column names in phone tables may be read twice
 
-1. **A question's name ends in its mark.** The name of the first question is "Is it really free? −", because src/site.css draws the mark with `content` on `summary::after`. An empty alternative (`content:"+" / ""`) would leave it out, with no visible change. Reproduce: read the accessible name of any question on /.
-2. **The closing band is outside every landmark.** src/layouts/Base.astro puts `<section class="band">` between main and footer. axe reports `region`, moderate, 3 nodes, at 1440 and 390 px, light and dark. It is on every page with the band.
-3. **Column names in phone tables may be read twice.** Up to 640 px each cell shows its column's name through `td::before`, and the real column headings stay in the page, hidden from view only. Chrome's accessibility tree names a cell "When On by default" and still holds the heading "When". Not tried with a real screen reader. Reproduce: read the accessible names of the cells under /about/#leaves at 390 px. Where to look: `td::before` in src/site.css.
+**What you see.** Up to 640 px each cell shows its column's name through `td::before`, and the real column headings stay in the page, hidden from view only. Chrome's accessibility tree names a cell "When On by default" and still holds the heading "When". A screen reader may say the column's name twice. Not tried with a real one.
+
+**Reproduce.** Read the accessible names of the cells under /about/#leaves at 390 px. Then listen to the same table with VoiceOver on a phone.
+
+**Where to look.** `td::before` in src/site.css. An empty alternative (`content:attr(data-l) / ""`) would silence the label, but only helps if the screen reader still ties the cell to its heading while the table is drawn as cards. That is what the listening has to show.
+
+**Update, 2026-12-24.** The two other points of this ticket are fixed: a question's name no longer ends in its sign, and the closing band is a named part of the page. A test holds each.

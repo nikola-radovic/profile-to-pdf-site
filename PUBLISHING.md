@@ -33,6 +33,9 @@ Do this before any record points at GitHub, so nobody else can claim the domain.
 
 ## 4. The repository
 
+- [ ] Before it is public: `git log --all --format='%ae %ce' | sort -u` shows only
+      addresses you want to show. Anyone can read the address in every commit, and
+      changing it later means rewriting the history.
 - [ ] It is public: **Settings**, **General**, **Danger Zone**.
 - [ ] **Settings**, **Pages**, **Source**: **GitHub Actions**.
 - [ ] Push: `git push origin main`.

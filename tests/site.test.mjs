@@ -158,6 +158,26 @@ rule('pictures: each page in the sitemap has its own 1200 x 630 link preview', f
   });
 });
 
+rule('access: everything on a page stands in a named part of it', () =>
+  onEachPage(function* ({ root }) {
+    for (const part of root.querySelector('body').children) {
+      if (['HEADER', 'MAIN', 'FOOTER', 'SCRIPT'].includes(part.tagName) || part.classList.contains('skip')) continue;
+      const { 'aria-label': label, 'aria-labelledby': by } = part.attributes;
+      const name = label ?? (by && root.getElementById(by)?.text);
+      if (part.tagName !== 'SECTION' || !name?.trim()) yield `<${part.tagName.toLowerCase()} class="${part.classNames}"> is no landmark: it is a section without a name, or no section`;
+    }
+  }));
+
+rule('access: a sign drawn by the CSS on a question is not read out', function* () {
+  for (const file of globSync('**/*.css', { cwd: dist })) {
+    for (const [, selector, body] of read(file).matchAll(/([^{}]*summary:{1,2}after[^{}]*)\{([^{}]*)\}/g)) {
+      const contents = [...body.matchAll(/content:((?:"[^"]*"|[^;}"])*)/g)].map(([, value]) => value.trim());
+      // The last one counts. The one before it is for browsers that do not know the "/".
+      if (contents.length && !/^"[^"]+"\s*\/\s*""$/.test(contents.at(-1))) yield `${selector}: content is ${contents.at(-1)}, without / ""`;
+    }
+  }
+});
+
 rule('privacy: nothing loads from another host, except the counter', function* () {
   yield* onEachPage(function* ({ root }) {
     for (const { element, value } of addresses(root)) {

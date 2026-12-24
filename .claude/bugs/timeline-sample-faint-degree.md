@@ -9,3 +9,5 @@
 **Where to look.** The font has to be fixed in the extension first. Then export the sample again and replace public/samples/alex-morgan-timeline.pdf and src/assets/timeline.png together.
 
 **Update, 2026-12-24.** The sample was exported again with version 1.6.1 and the line is still a hairline. The `pictures` entry in src/open-checks.ts is gone, so nothing holds publishing for this any more.
+
+**Cause confirmed, 2026-12-24.** The file the extension uses as its Montserrat italic is a variable font. Its default weight is 100 (Thin), and the PDF is drawn at that weight. An italic with a fixed weight of 400 in its place would settle it.

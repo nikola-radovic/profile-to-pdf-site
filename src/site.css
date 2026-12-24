@@ -148,8 +148,9 @@ main{position:relative;z-index:0}
 .faq{display:grid;gap:10px}
 details.q{display:block;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:0 22px}
 details.q summary{display:flex;justify-content:space-between;gap:20px;padding:16px 0;font-size:1.125rem}
-details.q summary::after{content:"+";font-weight:400;color:var(--mute);font-size:1.375rem;line-height:1.2}
-details.q[open] summary::after{content:"\2212"}
+/* the "" after the slash keeps the sign out of the question's name; the first content is for browsers without it */
+details.q summary::after{content:"+";content:"+" / "";font-weight:400;color:var(--mute);font-size:1.375rem;line-height:1.2}
+details.q[open] summary::after{content:"\2212";content:"\2212" / ""}
 details.q p{padding-bottom:20px}
 
 /* closing band and footer */

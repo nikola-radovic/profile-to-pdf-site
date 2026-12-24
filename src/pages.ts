@@ -128,7 +128,7 @@ export const pages: readonly Page[] = [
     campaign: 'privacy',
     footer: 'Privacy',
     published: '2026-12-22',
-    modified: '2026-12-22',
+    modified: '2026-12-24',
     data: 'page',
     status: 'live',
     preview: preview('privacy'),

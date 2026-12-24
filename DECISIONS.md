@@ -41,3 +41,7 @@
 2026-12-24 | previews | The script reads each headline from the built page | A changed headline can't differ from its picture's source | Typing the headlines in the script
 2026-12-24 | rewrite | The Tailoring part keeps its stand-in sentence and the `rewrite` check stays open | None of three real runs gave a rewrite without added claims | Using the closest one, or cutting its extra words
 2026-12-24 | pages | `modified` is 2026-12-24 on the four pages whose pictures changed | The sitemap and the article data give this date | Leaving the date of the first version
+2026-12-24 | access | The closing band is a section named by its own headline | Screen readers can jump to it, and nothing looks different | Moving it into main, where the band's styles and the page tests would change
+2026-12-24 | access | The + and the minus on a question get an empty text alternative, after a plain `content` | The sign stays out of the question's name, and older browsers still draw it | Real elements in the page for a sign
+2026-12-24 | policy | Copied the policy again before the release check does | The copy said that emptying the key field keeps the saved Gemini key, and left out data that now goes to Google | Waiting for the release check
+2026-12-24 | publishing | The checklist asks to look at the addresses in the commits before the repository is public | They are part of the history anyone can read | Rewriting the history in this run
