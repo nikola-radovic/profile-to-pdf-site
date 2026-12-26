@@ -12,7 +12,7 @@ export const site = {
   /** The store page, without a tag. Buttons use `storeLink`. */
   store,
   /** The version of the extension the site was checked against, and when. */
-  extension: { version: '1.6.1', checked: '2026-12-22' },
+  extension: { version: '1.7.0', checked: '2026-12-26' },
   /** The oldest Chrome the extension runs in. */
   chrome: 138,
   /** The website ID is shared with another site, so `domains` keeps the counter to this one. */
