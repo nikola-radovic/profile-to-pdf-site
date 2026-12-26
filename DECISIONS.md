@@ -51,3 +51,5 @@
 2026-12-26 | pictures | The four screens and the other four samples stay as they are | Taken again with version 1.7.1 and compared pixel by pixel, they look the same | Replacing every file
 2026-12-26 | tables | The Gemini address gets a `<wbr>` after its first dot, switched off from 641 px up | At 320 px and a 20 px root it is 364 px wide in a card of 234 px, and wide screens must stay the same | Two inline-block spans: the browser's search no longer finds the address
 2026-12-26 | tables | `compare-text` treats `<wbr>` as part of the line | It printed the address as two lines, although the visible text is the same | Listing it as an expected difference
+2026-12-26 | breadcrumb | The underline has no thickness of its own | The build merges the two into one value that Safari before 26.2 ignores, and in Chrome it is drawn like the 1 px of the other links | `text-decoration-thickness:1px` beside it
+2026-12-26 | breadcrumb | Under the pointer the underline is 2 px | The underline used to appear there, so nothing would change any more. The site's other links in text do the same | No change under the pointer

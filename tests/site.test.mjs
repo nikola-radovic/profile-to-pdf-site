@@ -194,8 +194,8 @@ function styleOf(element, property, width) {
       const value = body.match(new RegExp(`(?:^|;)\\s*${property}\\s*:([^;]+)`))?.[1].trim();
       if (!value) continue;
       for (const selector of selectors.split(',').map((one) => one.trim())) {
-        // Classes and tags in a row are enough to reach a table's cells.
-        if (!/^[\w.\s>-]+$/.test(selector)) continue;
+        // Classes and tags in a row, and :not() of one, are enough to reach a table's cells and a breadcrumb's link.
+        if (!/^([\w.\s>-]|:not\([\w.-]+\))+$/.test(selector)) continue;
         const weight = 100 * (selector.match(/\./g) ?? []).length + (selector.match(/(^|[\s>])[a-z]/g) ?? []).length;
         if (weight >= won.weight && element.closest('html').querySelectorAll(selector).includes(element)) won = { weight, value, selector };
       }
@@ -222,6 +222,16 @@ rule('phones: a long word in a row name can break after a dot, not inside', () =
       const pieces = name.innerHTML.split('<wbr>').map((piece) => parse(piece).text);
       for (const word of pieces.flatMap((piece) => piece.split(/\s+/))) if (word.length > 20) yield `"${word}" is ${word.length} letters without a place to break`;
       for (const piece of pieces.slice(0, -1)) if (!piece.endsWith('.')) yield `"${piece}" breaks, but not after a dot`;
+    }
+  }));
+
+rule('access: the link in a breadcrumb is underlined, not marked by its color alone', () =>
+  onEachPage(function* ({ root }) {
+    for (const link of root.querySelectorAll('.crumb a[href]')) {
+      for (const width of [320, 1440]) {
+        const { value, selector } = styleOf(link, 'text-decoration', width);
+        if (!/\bunderline\b/.test(value)) yield `the breadcrumb link "${link.text}" has text-decoration ${value} at ${width} px, from ${selector}`;
+      }
     }
   }));
 

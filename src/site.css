@@ -167,7 +167,9 @@ footer nav a:not(.btn){display:block}
 
 /* reading pages */
 .crumb{display:block;font-size:.9375rem;color:var(--mute);margin-bottom:18px}
-.crumb a:not(.btn){display:inline;color:var(--link)}
+/* a link in a line of text, so it is underlined. No thickness here: the build would merge the two, and Safari before 26.2 ignores that */
+.crumb a:not(.btn){display:inline;color:var(--link);text-decoration:underline}
+.crumb a[href]:not(.btn):hover{text-decoration-thickness:2px}
 .doc{padding-block:56px 96px;display:grid;grid-template-columns:minmax(0,1fr)}
 .doc .head{grid-column:1/-1}
 .doc h1,.phead h1,.thero h1{font-size:2.875rem;line-height:1.1}
