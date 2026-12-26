@@ -7,9 +7,4 @@ export interface OpenCheck {
   needs: string;
 }
 
-export const openChecks: readonly OpenCheck[] = [
-  { id: 'extract', needs: 'Extract has read a full, real profile correctly, checked by hand.' },
-  { id: 'tailor-button', needs: 'Tailor to this job has read real job pages correctly, checked by hand.' },
-  { id: 'network', needs: 'The steps for checking what leaves the browser give the described result.' },
-  { id: 'release', needs: 'The version in the Chrome Web Store has everything the site describes.' },
-];
+export const openChecks: readonly OpenCheck[] = [];
