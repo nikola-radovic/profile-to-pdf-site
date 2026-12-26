@@ -11,3 +11,5 @@
 **Update, 2026-12-24.** The sample was exported again with version 1.6.1 and the line is still a hairline. The `pictures` entry in src/open-checks.ts is gone, so nothing holds publishing for this any more.
 
 **Cause confirmed, 2026-12-24.** The file the extension uses as its Montserrat italic is a variable font. Its default weight is 100 (Thin), and the PDF is drawn at that weight. An italic with a fixed weight of 400 in its place would settle it.
+
+**Settled, 2026-12-26.** Version 1.7.1 of the extension draws the line with Montserrat-Italic at its normal weight. The sample PDF and its picture were made again with it, and the degree is easy to read. Nothing else on the page changed.

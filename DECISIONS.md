@@ -47,3 +47,5 @@
 2026-12-24 | publishing | The checklist asks to look at the addresses in the commits before the repository is public | They are part of the history anyone can read | Rewriting the history in this run
 2026-12-26 | policy | The script also accepts a line break between a tag's attributes. The tags, places and values it allows stay the same | The original now has a link written on two lines, and it is only read | Changing the original's layout
 2026-12-26 | pages | `modified` is 2026-12-26 on the five pages whose text changed | The sitemap and the article data give this date | Changing it on the privacy page only
+2026-12-26 | rewrite | The Tailoring part shows the sentence from the first real run with version 1.7.1, and the `rewrite` check is gone | The run added "using Spark" to the sentence and changed nothing else in the job's text | Keeping the stand-in
+2026-12-26 | pictures | The four screens and the other four samples stay as they are | Taken again with version 1.7.1 and compared pixel by pixel, they look the same | Replacing every file

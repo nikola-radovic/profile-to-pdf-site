@@ -5,24 +5,24 @@
 const requirements = [
   {
     title: 'Production experience with Apache Spark or Apache Flink',
-    finding: 'No mention of Apache Spark or Apache Flink in resume',
+    finding: 'No mention of Apache Spark or Apache Flink',
     answer: 'Yes',
   },
   {
     title: 'Experience with Snowflake, including data modelling and cost control',
-    finding: 'No mention of Snowflake in resume',
+    finding: 'No mention of Snowflake',
     answer: 'No',
   },
 ];
 
-// A stand-in until a real run is recorded: see `rewrite` in open-checks.ts.
 const sentence = {
   original:
     'Spearheaded the development of a real-time analytics engine processing petabytes of data daily.',
   rewritten: {
-    before: 'Spearheaded the development of a real-time analytics engine ',
-    marked: 'on Apache Spark,',
-    after: ' processing petabytes of data daily.',
+    before:
+      'Spearheaded the development of a real-time analytics engine processing petabytes of data daily ',
+    marked: 'using Spark',
+    after: '.',
   },
 };
 ---
