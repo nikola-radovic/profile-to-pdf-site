@@ -53,3 +53,4 @@
 2026-12-26 | tables | `compare-text` treats `<wbr>` as part of the line | It printed the address as two lines, although the visible text is the same | Listing it as an expected difference
 2026-12-26 | breadcrumb | The underline has no thickness of its own | The build merges the two into one value that Safari before 26.2 ignores, and in Chrome it is drawn like the 1 px of the other links | `text-decoration-thickness:1px` beside it
 2026-12-26 | breadcrumb | Under the pointer the underline is 2 px | The underline used to appear there, so nothing would change any more. The site's other links in text do the same | No change under the pointer
+2026-12-26 | tables | A bold word in a row name inherits the name's weight, on phones and computers. This differs from the approved design | The owner approved the change. At 600 inside 800, "More" was the lightest word of its name on a phone | A fixed 800 on phones: a second place to change when the name's weight changes

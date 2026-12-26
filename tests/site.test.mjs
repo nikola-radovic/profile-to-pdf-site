@@ -225,6 +225,18 @@ rule('phones: a long word in a row name can break after a dot, not inside', () =
     }
   }));
 
+rule('tables: a bold word in a row name has the weight of the words around it', () =>
+  onEachPage(function* ({ root }) {
+    for (const bold of root.querySelectorAll('tbody th strong')) {
+      const name = bold.closest('th');
+      for (const width of [320, 640, 641, 1440]) {
+        const { value, selector } = styleOf(bold, 'font-weight', width);
+        const around = styleOf(name, 'font-weight', width).value;
+        if (value !== 'inherit' && value !== around) yield `"${bold.text}" is ${value} inside "${name.text.trim()}" at ${around}, at ${width} px, from ${selector}`;
+      }
+    }
+  }));
+
 rule('access: the link in a breadcrumb is underlined, not marked by its color alone', () =>
   onEachPage(function* ({ root }) {
     for (const link of root.querySelectorAll('.crumb a[href]')) {

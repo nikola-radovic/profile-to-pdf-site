@@ -9,3 +9,5 @@
 **Where to look.** `tbody th strong{font-weight:inherit}` would even it out.
 
 **Before fixing.** The approved design does the same, so this is the owner's call.
+
+**Settled, 2026-12-26.** A bold word in a row name now takes the weight of the name around it: 800 up to 640 px, and 600 from 641 px up, as before. "More" is the only bold word in a row name on the seven pages. No other bold word changed at 390 and 1280 px. A test holds the weight.

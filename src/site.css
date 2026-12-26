@@ -124,6 +124,7 @@ table{width:100%;border-collapse:collapse;font-size:1.0625rem;line-height:1.45}
 th,td{text-align:left;vertical-align:top;padding:14px 24px 14px 0;font-weight:400}
 thead th{color:var(--ink);font-weight:800;padding-bottom:12px}
 tbody th{color:var(--ink);font-weight:600;width:24%}
+tbody th strong{font-weight:inherit}
 tbody tr{border-top:1px solid var(--line)}
 .compare table{background:var(--sheet);border-radius:10px;box-shadow:var(--shadow)}
 .compare th,.compare td{padding-inline:28px}.compare thead>tr>*{padding-top:20px}
