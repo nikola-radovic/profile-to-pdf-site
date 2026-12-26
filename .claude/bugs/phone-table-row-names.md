@@ -17,3 +17,5 @@ The first one is the worst. Nothing is cut off. The table under #requirements is
 **Where to look.** src/site.css, the line with those widths. They could apply from 641 px up only, like the `table-layout` rule above it.
 
 **Before fixing.** The approved design does the same, so this is the owner's call.
+
+**Settled, 2026-12-26.** The three widths apply from 641 px up only, so a row name takes the whole width of its card on a phone. The table on /resume-templates/ had the same 46% and is right too. "generativelanguage.googleapis.com" now breaks after its first dot where it does not fit on one line. That break is switched off from 641 px up, where the address still breaks inside a word on narrow screens, as before: up to 692 px, and up to 841 px at a 20 px root. Two tests hold the phone part.

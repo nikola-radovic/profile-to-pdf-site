@@ -7,7 +7,7 @@ import { NodeType, parse } from 'node-html-parser';
 
 const UNSEEN = 'script, style, template, .review';
 const INLINE = new Set(
-  'A ABBR B CITE CODE DEL EM I INS KBD LABEL MARK Q S SMALL SPAN STRONG SUB SUP TIME U'.split(' '),
+  'A ABBR B CITE CODE DEL EM I INS KBD LABEL MARK Q S SMALL SPAN STRONG SUB SUP TIME U WBR'.split(' '),
 );
 
 /** A row of links or buttons: each one is its own line, however the file spaces them. */

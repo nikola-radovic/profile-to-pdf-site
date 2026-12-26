@@ -4,15 +4,6 @@ import Table from '../components/Table.astro';
 import Base from '../layouts/Base.astro';
 import { getPage } from '../pages.ts';
 import { site } from '../site.ts';
-
-const permissions = [
-  ['Side panel', 'To show your resume next to the page'],
-  ['Storage', 'To keep your drafts and settings in your browser'],
-  ['Scripting', 'To read the LinkedIn tab when you ask it to'],
-  ['linkedin.com', 'To read your profile, or a job posting, when you click'],
-  ['licdn.com', "To load your profile photo. This is LinkedIn's image server"],
-  ['generativelanguage.googleapis.com', 'To reach Gemini, if you add your own key'],
-];
 ---
 
 <Base page="about">
@@ -93,7 +84,17 @@ const permissions = [
 
       <section id="what-each-permission-is-for">
         <h2>What each permission is for</h2>
-        <Table columns={['Chrome permission', 'Why ProfileToPDF has it']} rows={permissions} />
+        <Table
+          columns={['Chrome permission', 'Why ProfileToPDF has it']}
+          rows={[
+            ['Side panel', 'To show your resume next to the page'],
+            ['Storage', 'To keep your drafts and settings in your browser'],
+            ['Scripting', 'To read the LinkedIn tab when you ask it to'],
+            ['linkedin.com', 'To read your profile, or a job posting, when you click'],
+            ['licdn.com', "To load your profile photo. This is LinkedIn's image server"],
+            [<>generativelanguage.<wbr />googleapis.com</>, 'To reach Gemini, if you add your own key'],
+          ]}
+        />
         <p>It asks for no other sites, so it can't see what is in your tabs on other sites.</p>
       </section>
 

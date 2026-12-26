@@ -178,6 +178,53 @@ rule('access: a sign drawn by the CSS on a question is not read out', function* 
   }
 });
 
+/** Whether a media query of widths alone holds on a screen this wide. Any other condition counts as not met. */
+const holds = (query, width) =>
+  query.split(/\s+and\s+/).every((part) => {
+    const [, sign, pixels] = part.match(/^\(\s*(width\s*[<>]=|min-width\s*:|max-width\s*:)\s*(\d+)px\s*\)$/) ?? [];
+    return sign && (/>|min/.test(sign) ? width >= pixels : width <= pixels);
+  });
+
+/** What the site's CSS gives an element on a screen this wide: the most specific rule wins, then the last. */
+function styleOf(element, property, width) {
+  let won = { weight: -1 };
+  for (const file of globSync('**/*.css', { cwd: dist })) {
+    const css = read(file).replace(/@media\s*([^{]+?)\s*\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g, (_, query, rules) => (holds(query, width) ? rules : ''));
+    for (const [, selectors, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const value = body.match(new RegExp(`(?:^|;)\\s*${property}\\s*:([^;]+)`))?.[1].trim();
+      if (!value) continue;
+      for (const selector of selectors.split(',').map((one) => one.trim())) {
+        // Classes and tags in a row are enough to reach a table's cells.
+        if (!/^[\w.\s>-]+$/.test(selector)) continue;
+        const weight = 100 * (selector.match(/\./g) ?? []).length + (selector.match(/(^|[\s>])[a-z]/g) ?? []).length;
+        if (weight >= won.weight && element.closest('html').querySelectorAll(selector).includes(element)) won = { weight, value, selector };
+      }
+    }
+  }
+  return won;
+}
+
+rule('phones: a row name takes the whole width of its card', () =>
+  onEachPage(function* ({ root }) {
+    for (const table of root.querySelectorAll('table')) {
+      const name = table.querySelector('tbody th');
+      for (const width of [320, 640]) {
+        const { value, selector } = styleOf(name, 'width', width);
+        if (value !== 'auto') yield `"${name.text.trim()}" gets ${value} of its card at ${width} px, from ${selector}`;
+      }
+    }
+  }));
+
+rule('phones: a long word in a row name can break after a dot, not inside', () =>
+  onEachPage(function* ({ root }) {
+    // The narrowest card has room for about 20 letters at a 20 px root.
+    for (const name of root.querySelectorAll('tbody th')) {
+      const pieces = name.innerHTML.split('<wbr>').map((piece) => parse(piece).text);
+      for (const word of pieces.flatMap((piece) => piece.split(/\s+/))) if (word.length > 20) yield `"${word}" is ${word.length} letters without a place to break`;
+      for (const piece of pieces.slice(0, -1)) if (!piece.endsWith('.')) yield `"${piece}" breaks, but not after a dot`;
+    }
+  }));
+
 rule('privacy: nothing loads from another host, except the counter', function* () {
   yield* onEachPage(function* ({ root }) {
     for (const { element, value } of addresses(root)) {

@@ -203,8 +203,8 @@ article .letter{margin:28px 0;padding:40px 44px}.sign{font-weight:800;color:var(
 .tx h3,.pair h3,.ask h3{margin-top:0}
 article .faq,article h2+.faq{margin-top:24px}
 .c2 tbody th{overflow-wrap:anywhere}
-@media(min-width:641px){.compare table{table-layout:fixed}}
-.c2 tbody th{width:46%}.c4 tbody th{width:34%}.c4 td,.c4 thead th{padding-right:18px}.compare .c3 tbody th{width:22%}.compare .c3 thead td{width:22%}.compare .c3 thead th{width:39%}
+@media(min-width:641px){.compare table{table-layout:fixed}.c2 tbody th{width:46%}.c4 tbody th{width:34%}.compare .c3 tbody th{width:22%}th wbr{display:none}}
+.c4 td,.c4 thead th{padding-right:18px}.compare .c3 thead td{width:22%}.compare .c3 thead th{width:39%}
 @media(max-width:1020px){details.q summary{gap:14px}}
 @media(max-width:860px){
  .bento,.band .wrap,.thero{grid-template-columns:minmax(0,1fr)}
