@@ -155,9 +155,12 @@ test('policy script: it copies no tag, attribute or address it does not know', (
     for (const attribute of ['onclick="x()"', 'style="color:red"', 'id="x"', 'src="https://example.com"', 'class="band"', 'hidden', "title='x'", 'href=x', 'constructor="x"', '/']) attempt(place.replace('*', `<${tag} ${attribute}>x</${tag}>`));
   }
   for (const to of ['javascript:alert(1)', 'JavaScript:alert(1)', ' https://example.com', 'data:text/html,x', 'http://example.com', '//example.com', '/privacy/', '#x', '']) attempt(`<p><a href="${to}">x</a></p>`);
+  // The same on a new line, with and without an indent.
+  for (const gap of ['\n', '\n    ', '\t']) attempt(`<p><a href="https://example.com"${gap}onclick="x()">x</a></p>`);
   assert.deepEqual(passed, []);
   assert.ok(tried > 150, `only ${tried} tried`);
   assert.doesNotThrow(() => takePolicy(file({ text: '<p><a href="https://example.com">x</a></p>' })), 'it refuses a good link too');
+  assert.doesNotThrow(() => takePolicy(file({ text: '<p><a href="https://example.com" target="_blank"\n    rel="noopener noreferrer">x</a></p>' })), 'it refuses a good link written on two lines');
 });
 
 test('policy script: each tag stands only where a browser leaves it', () => {

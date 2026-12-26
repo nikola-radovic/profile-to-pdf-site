@@ -55,7 +55,7 @@ export function takePolicy(file) {
 
   const open = [];
   const checked = file.slice(start, end).trimEnd().replace(/<[^>]*>?/g, (tag) => {
-    const [, slash, name, attributes] = /^<(\/?)([a-z][a-z0-9]*)((?: [a-z]+="[^"<]*")*)>$/.exec(tag) ?? [];
+    const [, slash, name, attributes] = /^<(\/?)([a-z][a-z0-9]*)((?:[ \n]+[a-z]+="[^"<]*")*)>$/.exec(tag) ?? [];
     if (!Object.hasOwn(ALLOWED, name ?? '')) throw new Error(`unexpected in the policy: ${tag}`);
     if (slash) {
       if (attributes || open.pop() !== name) throw new Error(`${tag} closes nothing`);
@@ -63,7 +63,7 @@ export function takePolicy(file) {
     }
     const { in: parents, ...known } = ALLOWED[name];
     if (!parents.includes(open.at(-1) ?? '')) throw new Error(`${tag} stands in <${open.at(-1) ?? 'body'}>`);
-    for (const [, key, value] of attributes.matchAll(/ ([a-z]+)="([^"]*)"/g)) {
+    for (const [, key, value] of attributes.matchAll(/[ \n]([a-z]+)="([^"]*)"/g)) {
       if (!Object.hasOwn(known, key) || !known[key].test(value)) throw new Error(`unexpected in the policy: ${tag}`);
     }
     open.push(name);

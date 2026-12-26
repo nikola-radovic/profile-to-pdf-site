@@ -41,15 +41,15 @@ test('about: #maker names the maker, holds the signed letter and says where to w
   assert.equal(linkIn(maker, site.email)?.getAttribute('href'), `mailto:${site.email}`);
 });
 
-test('about: #leaves marks the two things that can leave, and lists the three smaller ones', () => {
+test('about: #leaves marks the one thing that can leave, and lists the three smaller ones', () => {
   const leaves = section('leaves');
-  assert.equal(leaves.querySelectorAll('tbody tr').length, 2);
-  assert.equal(leaves.querySelectorAll('tbody th mark').length, 2, 'a row name is not marked');
+  assert.equal(leaves.querySelectorAll('tbody tr').length, 1);
+  assert.equal(leaves.querySelectorAll('tbody th mark').length, 1, 'the row name is not marked');
   assert.equal(leaves.querySelectorAll('ul > li').length, 3);
 });
 
-test('about: #check gives four numbered steps', () => {
-  assert.equal(section('check').querySelectorAll('ol > li').length, 4);
+test('about: #check gives three numbered steps', () => {
+  assert.equal(section('check').querySelectorAll('ol > li').length, 3);
 });
 
 test('about: every permission of the extension has its reason', () => {
@@ -59,7 +59,6 @@ test('about: every permission of the extension has its reason', () => {
     'Scripting',
     'linkedin.com',
     'licdn.com',
-    'google-analytics.com',
     'generativelanguage.googleapis.com',
   ]);
 });

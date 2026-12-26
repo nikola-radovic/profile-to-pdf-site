@@ -11,7 +11,6 @@ const permissions = [
   ['Scripting', 'To read the LinkedIn tab when you ask it to'],
   ['linkedin.com', 'To read your profile, or a job posting, when you click'],
   ['licdn.com', "To load your profile photo. This is LinkedIn's image server"],
-  ['google-analytics.com', 'To send the usage statistics, if they are on'],
   ['generativelanguage.googleapis.com', 'To reach Gemini, if you add your own key'],
 ];
 ---
@@ -52,17 +51,11 @@ const permissions = [
         <h2>What can leave your computer</h2>
         <p>
           By default, your profile, resume and job descriptions are stored and processed on your own
-          computer. We run no server that receives them. These are the exceptions:
+          computer. We run no server that receives them. There is one exception:
         </p>
         <Table
           columns={['What', 'When', 'Where it goes', 'Your choice']}
           rows={[
-            [
-              <><mark>Anonymous usage statistics</mark>: which features were used, which errors happened, your Chrome version, a random ID</>,
-              'On by default',
-              'Google Analytics',
-              'Turn off "Share anonymous usage statistics" in Settings',
-            ],
             [
               <><mark>The text the AI works on</mark>, such as your profile page, resume and job description</>,
               'Only if you choose Gemini and save your own key',
@@ -89,36 +82,31 @@ const permissions = [
         <p>You don't have to take our word for it.</p>
         <ol>
           <li>
-            In ProfileToPDF, open Settings and turn off
-            <strong>Share anonymous usage statistics</strong>.
-          </li>
-          <li>
             Right-click inside the ProfileToPDF panel and choose <strong>Inspect</strong>. Open the
             <strong>Network</strong> tab.
           </li>
           <li>Import LinkedIn's PDF, edit something, and download your resume.</li>
-          <li>
-            Read the list. With statistics off and no Gemini key, nothing should go to Google.
-          </li>
+          <li>Read the list. With no Gemini key, nothing should go to Google.</li>
         </ol>
-        <p>For a second test, turn off Wi-Fi and do step 3 again.</p>
+        <p>For a second test, turn off Wi-Fi, edit something and download again.</p>
       </section>
 
       <section id="what-each-permission-is-for">
         <h2>What each permission is for</h2>
         <Table columns={['Chrome permission', 'Why ProfileToPDF has it']} rows={permissions} />
-        <p>It asks for no other sites, and it can't see your other tabs' content.</p>
+        <p>It asks for no other sites, so it can't see what is in your tabs on other sites.</p>
       </section>
 
       <section id="profiletopdf-and-linkedin">
         <h2>ProfileToPDF and LinkedIn</h2>
         <p>ProfileToPDF is an independent product and is not affiliated with LinkedIn.</p>
         <p>
-          Here is exactly what it does there. When you click <strong>Extract</strong>, it scrolls the
-          profile you have open, opens that profile's own section pages in the same tab, reads the
-          contact window and returns. When you click <strong>Tailor to this job</strong>, it reads that
-          one posting. It reads nothing from LinkedIn's pages before you click, opens no other profiles,
-          and sends no messages or requests in your name.
+          Here is what it does there. When you click <strong>Extract</strong>, it scrolls the profile
+          you have open, opens that profile's own section pages in the same tab, loads the rest of long
+          lists, returns, and reads the contact window. When you click
+          <strong>Tailor to this job</strong>, it reads that one posting. It reads nothing from
+          LinkedIn's pages before you click, opens no other profiles, and sends no messages or requests
+          in your name.
         </p>
         <p>
           You can also skip Extract and import

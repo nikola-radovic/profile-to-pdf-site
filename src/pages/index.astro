@@ -121,7 +121,7 @@ const requirements = [
         <Picture
           class="shot"
           src={importScreen}
-          alt="The import screen with its Extract and Import LinkedIn's PDF choices"
+          alt="The import screen with its Get started and Import LinkedIn's PDF choices"
           {...picture}
           sizes="(max-width: 640px) calc(100vw - 90px), 750px"
         />
@@ -210,8 +210,8 @@ const requirements = [
         that is missing, ProfileToPDF asks a plain question: <strong>Do you have this?</strong>
       </p>
       <p>
-        Only what you answer Yes to goes into the rewrite. You see each change beside your original
-        and decide whether to keep it.
+        The AI is told to add only what you answer Yes to. You see each change marked against your
+        original and decide whether to keep it.
       </p>
       <p><PageLink to="tailor">How to tailor your resume to a job description</PageLink></p>
     </div>
@@ -227,19 +227,10 @@ const requirements = [
       </p>
       <p>
         <strong>What happens to my data?</strong> Your resume is stored in your browser and, by
-        default, the AI runs on your own computer. Two things can leave it:
+        default, the AI runs on your own computer. One thing can leave it:
+        <mark>the text the AI works on</mark>, but only if you choose to add your own Google Gemini
+        key. It then goes to Google.
       </p>
-      <ul>
-        <li>
-          <mark>Anonymous usage statistics,</mark> such as "a PDF was made with this template". Never
-          your profile, resume or job descriptions. They are on by default, and one switch in
-          Settings turns them off.
-        </li>
-        <li>
-          <mark>The text the AI works on,</mark> but only if you choose to add your own Google Gemini
-          key. It then goes to Google.
-        </li>
-      </ul>
       <p>
         <strong>Who makes it?</strong> {site.maker}, an independent developer: "Every time I needed
         my CV, it was out of date. My LinkedIn profile wasn't."
@@ -280,8 +271,9 @@ const requirements = [
         Not at the moment. ProfileToPDF makes PDFs.
       </Question>
       <Question question="Will the AI make things up?">
-        It is told not to, but any AI can get a detail wrong. That is why you see its suggestions
-        before they go into your resume. Read each one as if a hiring manager will ask you about it.
+        In tailoring and cover letters it is told not to, but any AI can get a detail wrong. You see
+        each rewrite before it goes into your resume. Read it as if a hiring manager will ask you
+        about it. What Extract reads goes straight in, so check that too.
       </Question>
       <Question question="What happens to my resumes if I uninstall it?">
         They are deleted with the extension. To keep them, first use "Back up to a file" in Settings.

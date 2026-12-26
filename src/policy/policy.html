@@ -95,7 +95,7 @@
         <p>When the active tab shows a LinkedIn job posting and your resume has a work experience that is not hidden,
             the side panel's main button reads "Tailor to this job". The Extension tells that a tab shows a job
             posting from the tab's address alone, and reads nothing from the page before you click the button. When you click it, the Extension reads the posting from the page in that tab: the job title,
-            the company name and text from the part of the page around the words "About the job". It then runs the job match described above on a copy
+            the company name and the text in the part of the page where it finds the posting. It then runs the job match described above on a copy
             of your resume, asks you about each unmatched requirement as "Fix Gaps" does, and saves the result as a
             new draft named after the role and the company; the draft you had open is not changed. The new draft
             keeps the role, the company, the posting's address and the posting's text in your browser's local
@@ -175,11 +175,17 @@
             you download and is never transmitted to any server. It is included to improve document organization and
             compatibility with applicant tracking systems (ATS).</p>
 
-        <h2 id="analytics">3. Analytics</h2>
+        <h2 id="analytics-and-feedback">3. Analytics and Feedback</h2>
 
-        <h3 id="anonymous-usage-data">Anonymous Usage Data</h3>
-        <p>We use Google Analytics 4 (GA4) to collect anonymous usage data to help us improve the functionality and user
-            experience of the Extension.</p>
+        <h3 id="no-usage-statistics-in-version-1-7-0">No Usage Statistics in Version 1.7.0</h3>
+        <p>Version 1.7.0 of the Extension sends no usage statistics, to us or to Google Analytics. It is built without
+            the address they would be sent to, and its Settings panel shows no switch for them.</p>
+
+        <h3 id="versions-that-send-usage-statistics">Versions That Send Usage Statistics</h3>
+        <p>The Extension's code can send anonymous usage statistics to Google Analytics 4 (GA4), to help us improve it,
+            in a version that is built with that address. From version 1.7.0 on, a version that can send them shows a
+            "Share anonymous usage statistics" switch in its Settings panel; if yours shows no such switch, it sends
+            none. For a version that can send them:</p>
         <ul>
             <li><strong>What we track:</strong> Which features you use and which errors happen, as named events. The
                 events cover opening the Extension, and opening your LinkedIn profile with its button or with "Get started"; starting,
@@ -224,19 +230,31 @@
             <li><strong>What we do NOT track:</strong> We do not collect Personally Identifiable Information (PII) such
                 as your name, email address, phone number or address, and we never send the text of your LinkedIn
                 profile, your resumes or cover letters, the job descriptions you paste, or error messages.</li>
-            <li><strong>Turning it off:</strong> Analytics is on by default. You can turn it off at any time with the
-                "Share anonymous usage statistics" switch in the Extension's Settings panel. While it is off, the
-                Extension sends nothing to Google Analytics, and the choice is stored only on your device.</li>
-            <li><strong>When you uninstall:</strong> When you remove the Extension, Chrome opens our feedback form in a
-                new tab if the version you have includes the form's address; otherwise nothing opens. The Extension adds
-                no information to that address, and answering is up to you. This does not depend on whether analytics
-                is turned on.</li>
+            <li><strong>Turning it off:</strong> The switch is on by default, and you can turn it off at any time. While
+                it is off, the Extension sends nothing to Google Analytics, and the choice is stored only on your
+                device, and in a backup file if you make one.</li>
         </ul>
+
+        <h3 id="feedback-form">Feedback Form</h3>
+        <p>"Send feedback" in Settings, and "Report Issue" in the message shown after a download, open our feedback form
+            in a new tab. When you remove the Extension, Chrome opens our feedback form in a new tab if the version you
+            have includes the form's address; otherwise nothing opens. The Extension adds no information to that
+            address, and answering is up to you. The form is hosted by
+            <a href="https://tally.so" target="_blank" rel="noopener noreferrer">Tally</a>, which receives what you
+            write in it and passes it to us.</p>
 
         <h2 id="data-sharing-and-disclosure">4. Data Sharing and Disclosure</h2>
         <p>We do not sell, trade, or otherwise transfer your personal data to outside parties. Since we do not collect
             or store your personal data, we have nothing to share. If you choose the Gemini API provider, the Extension
             sends the text listed above from your browser to Google, under your own API key.</p>
+
+        <h3 id="limited-use">Limited Use</h3>
+        <p>The use of information received from Google APIs, and of the data the Extension reads from LinkedIn pages and
+            from the files you choose, will adhere to the
+            <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" target="_blank"
+                rel="noopener noreferrer">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.
+            The data is used only for the features described in this policy. It is not sold, not used for advertising, and
+            not used to determine creditworthiness or for lending.</p>
 
         <h2 id="your-data-rights">5. Your Data Rights</h2>
         <p>Since your data is stored locally:</p>

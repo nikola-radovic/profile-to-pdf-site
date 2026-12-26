@@ -45,3 +45,5 @@
 2026-12-24 | access | The + and the minus on a question get an empty text alternative, after a plain `content` | The sign stays out of the question's name, and older browsers still draw it | Real elements in the page for a sign
 2026-12-24 | policy | Copied the policy again before the release check does | The copy said that emptying the key field keeps the saved Gemini key, and left out data that now goes to Google | Waiting for the release check
 2026-12-24 | publishing | The checklist asks to look at the addresses in the commits before the repository is public | They are part of the history anyone can read | Rewriting the history in this run
+2026-12-26 | policy | The script also accepts a line break between a tag's attributes. The tags, places and values it allows stay the same | The original now has a link written on two lines, and it is only read | Changing the original's layout
+2026-12-26 | pages | `modified` is 2026-12-26 on the five pages whose text changed | The sitemap and the article data give this date | Changing it on the privacy page only
