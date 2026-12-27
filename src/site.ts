@@ -7,7 +7,7 @@ export const site = {
   name: 'ProfileToPDF',
   domain: 'profiletopdf.com',
   url: 'https://profiletopdf.com',
-  email: 'profiletopdf@gmail.com',
+  email: 'hello@profiletopdf.com',
   maker: 'Nikola Radović',
   /** The store page, without a tag. Buttons use `storeLink`. */
   store,

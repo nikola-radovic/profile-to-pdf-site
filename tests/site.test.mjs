@@ -130,6 +130,19 @@ rule('store links: tagged with the page, and counted with page and position', ()
     }
   }));
 
+rule("contact: each email link writes to the address in site.ts, at the site's own domain", function* () {
+  if (!site.email.endsWith(`@${site.domain}`)) yield `site.ts has ${site.email}, which is not at ${site.domain}`;
+  yield* onEachPage(function* ({ root }) {
+    const links = root.querySelectorAll('a[href^="mailto:"]');
+    if (!links.some((link) => link.closest('footer'))) yield 'no email link in the footer';
+    for (const link of links) {
+      const to = link.getAttribute('href').slice('mailto:'.length);
+      if (to !== site.email) yield `a link writes to ${to}, not to ${site.email}`;
+      if (link.text.trim() !== to) yield `a link to ${to} reads "${link.text.trim()}"`;
+    }
+  });
+});
+
 rule('pictures: each has a description and a size', () =>
   onEachPage(function* ({ root }) {
     for (const image of root.querySelectorAll('img')) {

@@ -57,3 +57,5 @@
 2026-12-26 | release | The four open checks are closed on the owner's word: three hand checks passed, and version 1.7.1 reaches the store before the site goes online | The store still showed 1.7.0 on this day, so the order of the two steps matters | Keeping `release` open until the store shows 1.7.1
 2026-12-26 | tailor | "Yes: it goes into the rewrite" became "it can go into the rewrite" | Version 1.7.1 leaves a confirmed skill out when no sentence fits it, and the owner approved the words | Keeping the approved sentence
 2026-12-26 | home | The date under the comparison table moved too | It names the same LinkedIn help page, which was read again and says the same | Changing the date on the Save to PDF page only
+2026-12-28 | contact | The address changed in the policy's original too, with its "Last Updated" date, and was copied from there. The owner chose this | The policy page would have kept the old address, and a copy is never changed by hand | Changing `site.ts` only
+2026-12-28 | pages | `modified` is 2026-12-28 on About and Privacy only | Their own text changed. On the other pages only the footer did | The new date on every page
